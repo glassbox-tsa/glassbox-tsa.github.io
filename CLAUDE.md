@@ -64,9 +64,12 @@ In-House round also requires, on the site: a references/sources list and a **Pla
 - **Tools section is organized by school task**, not by brand: good use, misuse, limits, privacy, and age/terms notes for each tool.
 - **Design reference:** exglabs.com (ExG Labs, a wearable sEMG company; not made by the team). Inspiration only, never copied. Visual analysis pending.
 
+- **Baseline build (2026-12-09):** full site built for In-House at the team's request: Home (portal + progress dashboard), 3 modules (learn.html, tools.html, use-ai-well.html) with 14 lessons, 7 demos, 3 quizzes; About (no names); References (all 4 items, draft PDFs in assets/docs/); Plan for Completion. Gamification: XP, 6 glass-themed levels, 12 badges, streak, reset; saved in localStorage (js/main.js).
+- **Stack:** plain HTML, CSS, and vanilla JavaScript, no build step, no libraries. Google Fonts (Space Grotesk, Manrope, JetBrains Mono). Hosted on GitHub Pages from main.
+- **Pages share a header/footer** that is copied into each HTML file. Edit all pages when changing nav.
+
 ## Recommended, pending team confirmation
-- **Stack:** plain HTML, CSS, and vanilla JavaScript, no build step. Hosted on GitHub Pages from a GitHub repo.
-- **Proposed folder structure** (confirm once the site map is final). Pages marked *(later)* don't exist yet; don't link to them until they do.
+- **Original proposed folder structure** (try-it.html was dropped: demos live inside the modules; about.html was added).
   ```
   index.html
   learn.html            (How AI Works) (later)
@@ -86,8 +89,9 @@ In-House round also requires, on the site: a references/sources list and a **Pla
 - [ ] Confirm the first (regional) submission deadline and any Texas-specific rule changes.
 - [ ] Team size and each member's coding experience.
 - [ ] Team sketches, site map, wireframes, and style guide (colors, fonts).
-- [ ] Analyze exglabs.com visually (needs a browser).
-- [ ] Confirm the stack and folder structure.
+- [x] Analyze exglabs.com visually (done 2026-12-09: off-white + ink + one accent, grotesk headlines, dot-matrix/particle graphics, crosshair-corner cards, mono labels, fast 150-200ms eases).
+- [ ] Replace draft Copyright Checklist and AI Reflection PDFs with final team versions.
+- [ ] Team to review all lesson text and the Plan for Completion timeline.
 
 ## Documentation
 The team keeps progress documentation (Google Doc) with these sections: Existing Solutions, Brainstorming Sketches, Site Map, Page Wireframes, Style Guide, Development of the Website, Designs Tested, Testing Results, Technologies Used, AI Use Log, Work Log.
