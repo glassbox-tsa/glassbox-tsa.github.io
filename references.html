@@ -1,34 +1,210 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>References | Glassbox</title>
+  <meta name="description" content="Sources, frameworks, copyright permissions, Student Copyright Checklist, and Resources and AI Reflection for Glassbox.">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="logo" href="index.html">Glassbox</a>
-    <nav>
+    <a class="logo" href="index.html" aria-label="Glassbox home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 7v13l-12 7-12-7v-13z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5l12 7 12-7M16 16.5v13" fill="none" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="#0b6e79"/></svg><span>Glassbox</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="references.html">References</a>
-      <a href="plan.html">Plan for Completion</a>
+      <a href="learn.html">How AI Works</a>
+      <a href="tools.html">AI Tools</a>
+      <a href="use-ai-well.html">Ethics</a>
+      <a href="about.html">About</a>
+      <a href="references.html" aria-current="page">References</a>
+      <a href="plan.html">Plan</a>
     </nav>
+    <button class="xp-chip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="progress-drawer"><span class="xp-dot"></span><span class="xp-text">LVL 1 &middot; 0 XP</span></button>
   </header>
 
-  <main class="content">
-    <h1>References</h1>
-    <p>Our sources, permissions, Student Copyright Checklist, and Resources and AI Reflection will be listed here.</p>
-    <h2>Tools and frameworks</h2>
-    <ul>
-      <li>Plain HTML, CSS, and JavaScript (no site builders)</li>
-      <li>Hosted on GitHub Pages</li>
-    </ul>
+  <main id="main">
+    <section class="page-hero">
+      <canvas class="dots-bg" aria-hidden="true"></canvas>
+      <div class="container">
+        <span class="eyebrow">Reference page</span>
+        <h1>References</h1>
+        <p class="lede">Every source, tool, and permission behind Glassbox, plus our competition documents. This page includes all four required items: sources, copyright permissions, the Student Copyright Checklist, and our Resources and AI Reflection.</p>
+        <div class="module-meta">
+          <a class="tag teal" href="#sources">1 &middot; Sources</a>
+          <a class="tag teal" href="#permissions">2 &middot; Copyright and permissions</a>
+          <a class="tag teal" href="#checklist">3 &middot; Student Copyright Checklist</a>
+          <a class="tag teal" href="#reflection">4 &middot; Resources and AI Reflection</a>
+          <a class="tag" href="#tech">Frameworks and tools</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- 1. Sources -->
+      <section class="section" id="sources" aria-labelledby="src-title">
+        <div class="section-head">
+          <span class="eyebrow">Item 1</span>
+          <h2 id="src-title">Sources used</h2>
+          <p>Credible sources for every fact on the site, in APA style, with where each one is used.</p>
+        </div>
+
+        <h3>How AI works</h3>
+        <ol class="ref-list">
+          <li>Google for Developers. (n.d.). <em>Machine learning crash course</em>. <a href="https://developers.google.com/machine-learning/crash-course">https://developers.google.com/machine-learning/crash-course</a><span class="used">Used in: Lessons 1.1 and 1.2 (machine learning, training, inference)</span></li>
+          <li>IBM. (n.d.). <em>What is machine learning?</em> IBM Think. <a href="https://www.ibm.com/think/topics/machine-learning">https://www.ibm.com/think/topics/machine-learning</a><span class="used">Used in: Lesson 1.1 (AI vs. machine learning definitions)</span></li>
+          <li>OpenAI. (n.d.). <em>What are tokens and how to count them?</em> OpenAI Help Center. <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them</a><span class="used">Used in: Lesson 1.3 (one token is about four characters of English)</span></li>
+          <li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, &#321;., &amp; Polosukhin, I. (2017). Attention is all you need. <em>Advances in Neural Information Processing Systems, 30</em>. <a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a><span class="used">Used in: Lesson 1.3 (the transformer architecture)</span></li>
+          <li>Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., &amp; Fung, P. (2023). Survey of hallucination in natural language generation. <em>ACM Computing Surveys, 55</em>(12), 1&ndash;38. <a href="https://doi.org/10.1145/3571730">https://doi.org/10.1145/3571730</a><span class="used">Used in: Lesson 1.4 (what hallucinations are and why they happen)</span></li>
+          <li>Weiser, B. (2023, May 27). Here&rsquo;s what happens when your lawyer uses ChatGPT. <em>The New York Times</em>. <a href="https://www.nytimes.com/2023/05/27/nyregion/avianca-airline-lawsuit-chatgpt.html">https://www.nytimes.com/2023/05/27/nyregion/avianca-airline-lawsuit-chatgpt.html</a><span class="used">Used in: Lesson 1.4 (lawyers who cited fake cases)</span></li>
+          <li>Buolamwini, J., &amp; Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. <em>Proceedings of Machine Learning Research, 81</em>, 77&ndash;91. <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">https://proceedings.mlr.press/v81/buolamwini18a.html</a><span class="used">Used in: Lesson 1.5 (error rates by skin type and gender)</span></li>
+        </ol>
+
+        <h3 style="margin-top:40px">Tools and techniques</h3>
+        <ol class="ref-list" style="counter-reset: ref 7">
+          <li>OpenAI. (n.d.). <em>Prompt engineering</em>. OpenAI Platform documentation. <a href="https://platform.openai.com/docs/guides/prompt-engineering">https://platform.openai.com/docs/guides/prompt-engineering</a><span class="used">Used in: Lesson 2.2 (parts of an effective prompt)</span></li>
+          <li>Anthropic. (n.d.). <em>Prompt engineering overview</em>. Claude documentation. <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview">https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview</a><span class="used">Used in: Lesson 2.2 (clear tasks, context, examples, iteration)</span></li>
+          <li>OpenAI. (n.d.). <em>Terms of use</em>. <a href="https://openai.com/policies/terms-of-use/">https://openai.com/policies/terms-of-use/</a><span class="used">Used in: Lesson 2.1 (ChatGPT age requirements)</span></li>
+          <li>Anthropic. (n.d.). <em>Consumer terms of service</em>. <a href="https://www.anthropic.com/legal/consumer-terms">https://www.anthropic.com/legal/consumer-terms</a><span class="used">Used in: Lesson 2.1 (Claude age requirements)</span></li>
+          <li>Common Sense Media. (n.d.). <em>AI risk assessments</em>. <a href="https://www.commonsensemedia.org/ai-ratings">https://www.commonsensemedia.org/ai-ratings</a><span class="used">Used in: Lessons 2.1 and 2.3 (tool risks for teens)</span></li>
+          <li>Caulfield, M. (2019, June 19). <em>SIFT (the four moves)</em>. Hapgood. <a href="https://hapgood.us/2019/06/19/sift-the-four-moves/">https://hapgood.us/2019/06/19/sift-the-four-moves/</a><span class="used">Used in: Lesson 2.4 (the SIFT method)</span></li>
+          <li>Wineburg, S., &amp; McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information. <em>Teachers College Record, 121</em>(11). <a href="https://doi.org/10.1177/016146811912101102">https://doi.org/10.1177/016146811912101102</a><span class="used">Used in: Lesson 2.4 (lateral reading)</span></li>
+          <li>Encyclop&aelig;dia Britannica. (n.d.). <em>Great Wall of China</em>. <a href="https://www.britannica.com/topic/Great-Wall-of-China">https://www.britannica.com/topic/Great-Wall-of-China</a><span class="used">Used in: Fact-check demo (facts about the Great Wall)</span></li>
+        </ol>
+
+        <h3 style="margin-top:40px">Ethics, policy, and statistics</h3>
+        <ol class="ref-list" style="counter-reset: ref 15">
+          <li>Pew Research Center. (2026, February 24). <em>How teens use and view AI</em>. <a href="https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/">https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/</a><span class="used">Used in: Home page and About (54% of teens use chatbots for schoolwork; 1 in 10 do all or most of it with AI)</span></li>
+          <li>Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., &amp; Zou, J. (2023). GPT detectors are biased against non-native English writers. <em>Patterns, 4</em>(7), 100779. <a href="https://doi.org/10.1016/j.patter.2023.100779">https://doi.org/10.1016/j.patter.2023.100779</a><span class="used">Used in: Home page, Lessons 1.5 and 3.4 (detector false positives averaged 61.3%)</span></li>
+          <li>National Institute of Standards and Technology. (2023). <em>Artificial intelligence risk management framework (AI RMF 1.0)</em> (NIST AI 100-1). <a href="https://doi.org/10.6028/NIST.AI.100-1">https://doi.org/10.6028/NIST.AI.100-1</a><span class="used">Used in: Lessons 1.5 and 3.4 (traits of trustworthy AI)</span></li>
+          <li>UNESCO. (2023). <em>Guidance for generative AI in education and research</em>. <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research">https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research</a><span class="used">Used in: Lessons 2.3, 3.1, and 3.5 (responsible use in schools)</span></li>
+          <li>International Center for Academic Integrity. (n.d.). <em>Fundamental values of academic integrity</em>. <a href="https://academicintegrity.org/resources/fundamental-values">https://academicintegrity.org/resources/fundamental-values</a><span class="used">Used in: Lesson 3.1 (what academic integrity means)</span></li>
+          <li>MLA Style Center. (2023, March 17). <em>How do I cite generative AI in MLA style?</em> <a href="https://style.mla.org/citing-generative-ai/">https://style.mla.org/citing-generative-ai/</a><span class="used">Used in: Lesson 3.2 and the citation builder</span></li>
+          <li>McAdoo, T. (2023, April 7). <em>How to cite ChatGPT</em>. APA Style Blog. <a href="https://apastyle.apa.org/blog/how-to-cite-chatgpt">https://apastyle.apa.org/blog/how-to-cite-chatgpt</a><span class="used">Used in: Lesson 3.2 and the citation builder</span></li>
+          <li>U.S. Department of Education. (n.d.). <em>FERPA</em>. Student Privacy Policy Office. <a href="https://studentprivacy.ed.gov/ferpa">https://studentprivacy.ed.gov/ferpa</a><span class="used">Used in: Lesson 3.3 (student privacy)</span></li>
+          <li>Federal Trade Commission. (n.d.). <em>Children&rsquo;s Online Privacy Protection Rule (&ldquo;COPPA&rdquo;)</em>. <a href="https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa">https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa</a><span class="used">Used in: Lesson 3.3 (why age limits exist)</span></li>
+        </ol>
+      </section>
+
+      <!-- Frameworks and tools -->
+      <section class="section" id="tech" aria-labelledby="tech-title">
+        <div class="section-head">
+          <span class="eyebrow">Frameworks, libraries, and tools</span>
+          <h2 id="tech-title">What we used to build Glassbox</h2>
+          <p>Glassbox uses no website builder, content management system, JavaScript framework, or third-party JavaScript library.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Technology</th><th scope="col">What it does on this site</th><th scope="col">License / source</th></tr></thead>
+            <tbody>
+              <tr><td><strong>HTML5</strong></td><td>Structure and content of every page</td><td>Open web standard (<a href="https://html.spec.whatwg.org/">WHATWG</a>)</td></tr>
+              <tr><td><strong>CSS3</strong></td><td>Layout, colors, typography, animations, and responsive design</td><td>Open web standard (<a href="https://www.w3.org/Style/CSS/">W3C</a>)</td></tr>
+              <tr><td><strong>JavaScript (vanilla)</strong></td><td>Interactive demos, quizzes, XP and badges, progress saving (localStorage), canvas graphics</td><td>Open standard (<a href="https://tc39.es/ecma262/">ECMAScript</a>); hand-written for this site</td></tr>
+              <tr><td><strong>Google Fonts</strong>: Space Grotesk, Manrope, JetBrains Mono</td><td>Headings, body text, and labels</td><td>SIL Open Font License 1.1 (<a href="https://fonts.google.com/">Google Fonts</a>, <a href="https://openfontlicense.org/">OFL</a>)</td></tr>
+              <tr><td><strong>GitHub</strong> and <strong>Git</strong></td><td>Version control and team collaboration</td><td><a href="https://github.com/">github.com</a></td></tr>
+              <tr><td><strong>GitHub Pages</strong></td><td>Free public hosting, live 24/7 with no login</td><td><a href="https://docs.github.com/en/pages">GitHub Pages documentation</a></td></tr>
+              <tr><td><strong>MDN Web Docs</strong></td><td>Reference for HTML, CSS, and JavaScript features</td><td><a href="https://developer.mozilla.org/">developer.mozilla.org</a></td></tr>
+              <tr><td><strong>Claude</strong> (Anthropic), via Claude Code</td><td>AI coding assistant used to help write and review code from our team&rsquo;s plans and to research design references. All AI use is documented in our Resources and AI Reflection.</td><td><a href="https://www.anthropic.com/claude">anthropic.com/claude</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:16px;font-size:0.95rem">Design inspiration: the layout rhythm and motion style were inspired by the public website of ExG Labs (<a href="https://exglabs.com/">exglabs.com</a>). No code, text, images, or fonts from that site were copied.</p>
+      </section>
+
+      <!-- 2. Permissions -->
+      <section class="section" id="permissions" aria-labelledby="perm-title">
+        <div class="section-head">
+          <span class="eyebrow">Item 2</span>
+          <h2 id="perm-title">Copyright and written permissions</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="card marks">
+            <h3>Original work</h3>
+            <p>All graphics on Glassbox (the logo, illustrations, badges, diagrams, and animations) are original. They were drawn in code (SVG, CSS, and the HTML canvas) specifically for this site. The site uses no stock photos, clip art, video, or audio.</p>
+          </div>
+          <div class="card marks">
+            <h3>Permissions</h3>
+            <p>Glassbox contains no copyrighted material that requires written permission. Fonts are used under the SIL Open Font License, which allows free use on websites. Product names (such as ChatGPT, Gemini, Claude, and Copilot) are trademarks of their owners and are mentioned only for educational identification. Short factual statements from sources are paraphrased and cited above.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 + 4. Documents -->
+      <section class="section" id="checklist" aria-labelledby="docs-title">
+        <div class="section-head">
+          <span class="eyebrow">Items 3 and 4</span>
+          <h2 id="docs-title">Competition documents</h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="card marks doc-card">
+            <div class="doc-icon" aria-hidden="true">PDF</div>
+            <div>
+              <h3>Student Copyright Checklist</h3>
+              <p>Our completed checklist confirming the originality and permissions of all content on this site (1 page).</p>
+              <a class="btn btn-sm" href="assets/docs/student-copyright-checklist.pdf">Open the checklist (PDF)</a>
+            </div>
+          </div>
+          <div class="card marks doc-card" id="reflection">
+            <div class="doc-icon" aria-hidden="true">PDF</div>
+            <div>
+              <h3>Resources and AI Reflection</h3>
+              <p>How we used AI tools while building Glassbox, how we checked the results, and what we learned (4 pages maximum).</p>
+              <a class="btn btn-sm" href="assets/docs/resources-and-ai-reflection.pdf">Open the reflection (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <footer class="site-footer">
-    <p>TSA High School Webmaster entry &middot; <span id="year"></span></p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Glassbox home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 7v13l-12 7-12-7v-13z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5l12 7 12-7M16 16.5v13" fill="none" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="#0b6e79"/></svg><span>Glassbox</span></a>
+          <p style="margin-top:12px;max-width:360px">An interactive portal that opens the &ldquo;black box&rdquo; of AI so high school students can understand it, use it well, and use it honestly.</p>
+        </div>
+        <div>
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="learn.html">Module 1: How AI Works</a></li>
+            <li><a href="tools.html">Module 2: AI Tools and Techniques</a></li>
+            <li><a href="use-ai-well.html">Module 3: Using AI Ethically</a></li>
+            <li><a href="index.html#dashboard">Your progress dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="about.html">About Glassbox</a></li>
+            <li><a href="references.html">References and copyright</a></li>
+            <li><a href="plan.html">Plan for Completion</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>TSA High School Webmaster entry &middot; <span id="year">2026</span></p>
+        <p>No accounts, no tracking. Your progress stays in your browser.</p>
+      </div>
+    </div>
   </footer>
-  <script src="js/main.js"></script>
+
+  <div class="drawer-backdrop" data-close-drawer></div>
+  <aside class="drawer" id="progress-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Your progress</h2>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="Close progress panel">&times;</button>
+    </div>
+    <div class="drawer-body"></div>
+  </aside>
 </body>
 </html>

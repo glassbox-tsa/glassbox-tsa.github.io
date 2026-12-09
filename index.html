@@ -1,31 +1,239 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Glassbox | Learn how AI works</title>
-  <meta name="description" content="Glassbox is an interactive AI learning portal for high school students.">
+  <title>Glassbox | Open the black box of AI</title>
+  <meta name="description" content="Glassbox is a free, interactive AI learning portal for high school students: learn how AI works, use AI tools well, and use AI ethically.">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="logo" href="index.html">Glassbox</a>
-    <nav>
-      <a href="index.html">Home</a>
+    <a class="logo" href="index.html" aria-label="Glassbox home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 7v13l-12 7-12-7v-13z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5l12 7 12-7M16 16.5v13" fill="none" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="#0b6e79"/></svg><span>Glassbox</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="learn.html">How AI Works</a>
+      <a href="tools.html">AI Tools</a>
+      <a href="use-ai-well.html">Ethics</a>
+      <a href="about.html">About</a>
       <a href="references.html">References</a>
-      <a href="plan.html">Plan for Completion</a>
+      <a href="plan.html">Plan</a>
     </nav>
+    <button class="xp-chip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="progress-drawer"><span class="xp-dot"></span><span class="xp-text">LVL 1 &middot; 0 XP</span></button>
   </header>
 
-  <main class="placeholder">
-    <h1>Glassbox</h1>
-    <p class="tagline">An interactive portal that opens up the "black box" of AI for high school students.</p>
-    <p class="status">Under construction. Our full site is on the way.</p>
+  <main id="main">
+    <!-- Hero: an interactive dot field. Move the cursor (or tap) to "see through" it. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <span class="eyebrow">AI learning portal for grades 9&ndash;12</span>
+        <h1 id="hero-title">AI isn&rsquo;t a <span class="strike">black box</span>.<br><span class="accent">Look inside.</span></h1>
+        <p class="lede">Glassbox shows you how AI actually works, which tools help with schoolwork, and how to use them honestly. Learn by doing: train a model, steer a chatbot&rsquo;s next word, catch a hallucination, and earn XP as you go.</p>
+        <div class="btn-row">
+          <a class="btn btn-accent" href="learn.html">Start Module 1</a>
+          <a class="btn btn-ghost" href="#dashboard">View my progress</a>
+        </div>
+        <div class="hero-meta">
+          <span class="tag teal">3 modules</span>
+          <span class="tag teal">7 interactive demos</span>
+          <span class="tag teal">15 quiz questions</span>
+          <span class="tag">Free &middot; no login</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why it matters: researched statistics, cited on the References page -->
+    <section class="section" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why this matters</span>
+          <h2 id="why-title">Students are already using AI. Few were taught how it works.</h2>
+          <p>AI tools are in your browser, your phone, and your homework. Using them without understanding them leads to wrong answers, privacy risks, and academic integrity trouble.</p>
+        </div>
+        <div class="stat-strip reveal-stagger">
+          <div><b>54%</b><p>of U.S. teens say they have used AI chatbots for help with schoolwork.</p><cite>Pew Research Center, 2026</cite></div>
+          <div><b>1 in 10</b><p>teens say they do all or most of their schoolwork with a chatbot&rsquo;s help.</p><cite>Pew Research Center, 2026</cite></div>
+          <div><b>61%</b><p>of essays by non-native English writers were wrongly flagged as &ldquo;AI&rdquo; by detectors, on average.</p><cite>Liang et al., 2023</cite></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Black box vs glass box: the core idea of the site -->
+    <section class="section" aria-labelledby="box-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The big idea</span>
+          <h2 id="box-title">From black box to glass box</h2>
+          <p>People call AI a &ldquo;black box&rdquo; because you see what goes in and what comes out, but not what happens in between. Flip the switch to make the middle visible. That is what every Glassbox module does.</p>
+        </div>
+        <div class="pipeline reveal">
+          <div class="card marks pipe-node">
+            <span class="tag">Input</span>
+            <h3>Training data</h3>
+            <p>Millions of examples: text, images, numbers. The model only knows what is in its data.</p>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true"></div>
+          <div class="card marks pipe-node glass-box-node is-black" id="model-node">
+            <span class="tag teal">Model</span>
+            <h3 id="model-title">??? (black box)</h3>
+            <div class="box-viz" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <p id="model-desc">Something happens in here. You just have to trust it.</p>
+            <button class="btn btn-sm bb-toggle" type="button" id="bb-toggle" aria-pressed="false">Make it a glass box</button>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true"></div>
+          <div class="card marks pipe-node">
+            <span class="tag">Output</span>
+            <h3>A prediction</h3>
+            <p>The most likely next word, label, or pixel. Likely is not the same as true.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The three modules -->
+    <section class="section" aria-labelledby="modules-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Learning path</span>
+          <h2 id="modules-title">Three modules. Learn it, try it, prove it.</h2>
+          <p>Each module has short lessons, hands-on demos that each teach one idea, and a knowledge check. Do them in order or jump to what you need.</p>
+        </div>
+        <div class="grid grid-3 reveal-stagger">
+          <a class="card marks module-card" href="learn.html">
+            <span class="num">MODULE 01</span>
+            <div class="ill" aria-hidden="true">
+              <svg viewBox="0 0 240 140"><g stroke="#0b6e79" stroke-width="1.2" opacity="0.55"><path d="M50 30L120 50M50 30L120 90M50 70L120 50M50 70L120 90M50 110L120 50M50 110L120 90M120 50L190 70M120 90L190 70"/></g><g fill="#fff" stroke="#0d0f10" stroke-width="1.6"><circle cx="50" cy="30" r="9"/><circle cx="50" cy="70" r="9"/><circle cx="50" cy="110" r="9"/><circle cx="120" cy="50" r="9"/><circle cx="120" cy="90" r="9"/></g><circle cx="190" cy="70" r="11" fill="#0b6e79"/></svg>
+            </div>
+            <h3>How AI Works</h3>
+            <p>Training data, patterns, tokens, and why AI makes things up. Train your own tiny model.</p>
+            <div class="foot"><div data-module-progress="1"></div><span class="go">Open module &rarr;</span></div>
+          </a>
+          <a class="card marks module-card" href="tools.html">
+            <span class="num">MODULE 02</span>
+            <div class="ill" aria-hidden="true">
+              <svg viewBox="0 0 240 140"><rect x="40" y="28" width="160" height="84" rx="4" fill="#fff" stroke="#0d0f10" stroke-width="1.6"/><path d="M40 46h160" stroke="#0d0f10" stroke-width="1.2"/><circle cx="52" cy="37" r="3" fill="#0b6e79"/><g fill="#0b6e79"><rect x="54" y="58" width="70" height="7" rx="2"/><rect x="54" y="72" width="110" height="7" rx="2" opacity="0.5"/><rect x="54" y="86" width="90" height="7" rx="2" opacity="0.3"/></g><rect x="168" y="84" width="20" height="16" rx="2" fill="#0d0f10"/></svg>
+            </div>
+            <h3>AI Tools and Techniques</h3>
+            <p>Write better prompts, pick the right tool for each school task, and fact-check every answer.</p>
+            <div class="foot"><div data-module-progress="2"></div><span class="go">Open module &rarr;</span></div>
+          </a>
+          <a class="card marks module-card" href="use-ai-well.html">
+            <span class="num">MODULE 03</span>
+            <div class="ill" aria-hidden="true">
+              <svg viewBox="0 0 240 140"><path d="M120 22v96M88 118h64M70 44h100" stroke="#0d0f10" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M70 44l-18 38h36zM170 44l-18 38h36z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.6" stroke-linejoin="round"/><circle cx="120" cy="22" r="5" fill="#0b6e79"/></svg>
+            </div>
+            <h3>Using AI Ethically</h3>
+            <p>Academic integrity, citing AI, protecting your privacy, fairness, and when not to use AI at all.</p>
+            <div class="foot"><div data-module-progress="3"></div><span class="go">Open module &rarr;</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress dashboard: filled in by js/main.js from saved progress -->
+    <section class="section" id="dashboard" aria-labelledby="dash-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Your dashboard</span>
+          <h2 id="dash-title">Make the box clearer.</h2>
+          <p>Every lesson, demo, and correct answer earns XP. Level up from <strong>Black Box</strong> to <strong>Glass Box</strong>, collect badges, and keep a daily streak. Progress is saved only in this browser, so nobody else can see it.</p>
+        </div>
+        <div class="dash reveal">
+          <div class="card level-card" id="dash-level" style="position:relative" aria-live="polite"></div>
+          <div class="card marks">
+            <h3>Module progress</h3>
+            <div class="module-progress" id="dash-modules"></div>
+          </div>
+        </div>
+        <div class="card marks reveal" style="margin-top:20px">
+          <div class="btn-row" style="justify-content:space-between;margin-bottom:18px">
+            <h3 style="margin:0">Badges</h3>
+            <button class="btn btn-ghost btn-sm" type="button" data-reset>Reset progress</button>
+          </div>
+          <div class="badges" id="dash-badges"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to use the portal -->
+    <section class="section" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How Glassbox works</span>
+          <h2 id="how-title">Built for how you actually learn</h2>
+        </div>
+        <div class="grid grid-3 reveal-stagger">
+          <div class="card marks"><span class="tag teal">01 &middot; Read</span><h3 style="margin-top:14px">Short lessons</h3><p>Plain language, real examples, and key terms. Every fact links back to a credible source on our References page.</p></div>
+          <div class="card marks"><span class="tag teal">02 &middot; Try</span><h3 style="margin-top:14px">Hands-on demos</h3><p>Each demo teaches exactly one idea. You change the inputs and watch the AI behavior change.</p></div>
+          <div class="card marks"><span class="tag teal">03 &middot; Check</span><h3 style="margin-top:14px">Knowledge checks</h3><p>Five questions per module with instant explanations. Score 80% to pass and complete the module.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Get started">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Ready to open the box?</h2>
+            <p>Module 1 takes about 20 minutes. No sign-up needed.</p>
+          </div>
+          <a class="btn" href="learn.html">Start learning</a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
-    <p>TSA High School Webmaster entry &middot; <span id="year"></span></p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Glassbox home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 7v13l-12 7-12-7v-13z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5l12 7 12-7M16 16.5v13" fill="none" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="#0b6e79"/></svg><span>Glassbox</span></a>
+          <p style="margin-top:12px;max-width:360px">An interactive portal that opens the &ldquo;black box&rdquo; of AI so high school students can understand it, use it well, and use it honestly.</p>
+        </div>
+        <div>
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="learn.html">Module 1: How AI Works</a></li>
+            <li><a href="tools.html">Module 2: AI Tools and Techniques</a></li>
+            <li><a href="use-ai-well.html">Module 3: Using AI Ethically</a></li>
+            <li><a href="index.html#dashboard">Your progress dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="about.html">About Glassbox</a></li>
+            <li><a href="references.html">References and copyright</a></li>
+            <li><a href="plan.html">Plan for Completion</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>TSA High School Webmaster entry &middot; <span id="year">2026</span></p>
+        <p>No accounts, no tracking. Your progress stays in your browser.</p>
+      </div>
+    </div>
   </footer>
-  <script src="js/main.js"></script>
+
+  <div class="drawer-backdrop" data-close-drawer></div>
+  <aside class="drawer" id="progress-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Your progress</h2>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="Close progress panel">&times;</button>
+    </div>
+    <div class="drawer-body"></div>
+  </aside>
 </body>
 </html>
