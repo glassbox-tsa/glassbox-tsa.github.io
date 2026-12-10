@@ -612,22 +612,38 @@
   function livingLight() {
     var amb = $(".ambient");
     if (!amb || reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
-    var tx = 0, ty = 0, x = 0, y = 0, raf = null;
+    var tx = 0, ty = 0, x = 0, y = 0, raf = null, card = null, cx = 0, cy = 0;
+    // The pointer event only records where the pointer is. All reading and
+    // writing of layout happens once per frame in step(), so fast mouse
+    // movement never causes extra layout work.
     window.addEventListener("pointermove", function (e) {
       tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5;
+      card = e.target.closest ? e.target.closest(".card") : null;
+      cx = e.clientX; cy = e.clientY;
       if (!raf) raf = requestAnimationFrame(step);
-      var card = e.target.closest && e.target.closest(".card");
-      if (card) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty("--px", (e.clientX - r.left) + "px");
-        card.style.setProperty("--py", (e.clientY - r.top) + "px");
-      }
     }, { passive: true });
     function step() {
+      raf = null;
+      if (card) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--px", (cx - r.left) + "px");
+        card.style.setProperty("--py", (cy - r.top) + "px");
+        card = null;
+      }
       x += (tx - x) * 0.06; y += (ty - y) * 0.06;
       amb.style.setProperty("--mx", x.toFixed(3)); amb.style.setProperty("--my", y.toFixed(3));
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(step) : null;
+      if (Math.abs(tx - x) + Math.abs(ty - y) > 0.001) raf = requestAnimationFrame(step);
     }
+  }
+
+  /* Pause looping decorations (gradient sheen, glows) in sections that are
+     scrolled out of view, so the browser only animates what you can see. */
+  function pauseOffscreen() {
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle("is-offscreen", !en.isIntersecting); });
+    }, { rootMargin: "100px 0px" });
+    $all("main > section, .site-footer").forEach(function (el) { io.observe(el); });
   }
 
   /* ---------- Boot ---------- */
@@ -638,6 +654,7 @@
     splitHeadings();
     countUps();
     livingLight();
+    pauseOffscreen();
     renderAll();
   });
 

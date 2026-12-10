@@ -71,6 +71,8 @@ In-House round also requires, on the site: a references/sources list and a **Pla
 
 - **Visual redesign (2026-12-10, round 3, team feedback):** warmer, livelier look inspired (not copied) by a soft-gradient reference site: warm off-white background with slowly drifting colored light (teal, lilac, peach, rose) that follows the pointer, film grain, Instrument Serif headings with gradient italic accents, frosted-glass cards, and word-by-word heading reveals. Pill/tag labels were removed (they looked "AI-made"). The level indicator is now a glass cube that fills with liquid as XP grows, with a slowly rotating gradient rim. The footer's "TSA entry / No accounts" line was removed; References and Plan stay in the footer.
 
+- **Copy and performance (2026-12-10, team feedback):** site text stays on the topic itself. No promotional lines ("free, no login, about an hour") and no lines about the team or the competition in page content (the References page is the exception, since TSA requires it). No small decorative icon boxes on cards. For smooth animation: no backdrop-filter on cards (only header, drawer, toasts), static grain, looping animations pause off screen, and the hero canvas pre-draws its static dots.
+
 ## Recommended, pending team confirmation
 - **Original proposed folder structure** (try-it.html was dropped: demos live inside the modules; about.html was added).
   ```
