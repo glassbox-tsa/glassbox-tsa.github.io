@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Learn | Glassbox</title>
   <meta name="description" content="Three modules, one lesson at a time: how AI works, AI tools and techniques, and using AI ethically.">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#f4efe8">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
   <script src="js/course.js" defer></script>
@@ -19,6 +19,8 @@
 </head>
 <body class="has-xp">
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span></div>
+  <div class="grain" aria-hidden="true"></div>
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="Glassbox home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 7v13l-12 7-12-7v-13z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5l12 7 12-7M16 16.5v13" fill="none" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="#0b6e79"/></svg><span>Glassbox</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -65,7 +67,7 @@
             <p>The key point: <strong>a model can only be as good as its training data.</strong> If the examples are messy, missing, or lopsided, the predictions will be too.</p>
 
             <div class="demo" id="demo-train">
-              <div class="demo-head"><span class="demo-title">Demo &middot; Train a model</span><span class="tag amber" data-demo-status="m1-d-train">+30 XP</span></div>
+              <div class="demo-head"><span class="demo-title">Demo &middot; Train a model</span><span class="demo-xp" data-demo-status="m1-d-train">+30 XP</span></div>
               <div class="demo-body">
                 <p class="goal"><strong>Concept:</strong> a model learns its rules from the examples you give it. Click the board to add training examples of two kinds, teal and orange. The shaded background is the model&rsquo;s prediction for every spot: it guesses the color of the closest examples (this is a real algorithm called <em>k-nearest neighbors</em>).</p>
                 <div class="train-wrap">
@@ -98,7 +100,7 @@
             <p>Most of today&rsquo;s LLMs use a design called the <strong>transformer</strong>, introduced by Google researchers in 2017. It lets the model weigh how every token in your prompt relates to every other token, which is why it can follow long instructions.</p>
 
             <div class="demo" id="demo-tokens">
-              <div class="demo-head"><span class="demo-title">Demo &middot; Next-word predictor</span><span class="tag amber" data-demo-status="m1-d-tokens">+30 XP</span></div>
+              <div class="demo-head"><span class="demo-title">Demo &middot; Next-word predictor</span><span class="demo-xp" data-demo-status="m1-d-tokens">+30 XP</span></div>
               <div class="demo-body">
                 <p class="goal"><strong>Concept:</strong> an LLM writes by repeatedly choosing a likely next token. Pick a starting prompt, then choose the next word yourself or let the &ldquo;model&rdquo; choose. The <strong>temperature</strong> slider controls randomness: low temperature almost always picks the top word; high temperature gives unlikely words a real chance. (The probabilities here are simplified examples for teaching.)</p>
                 <div class="control-row" style="margin-bottom:18px">
@@ -191,7 +193,7 @@
             </dl>
 
             <div class="demo" id="demo-prompt">
-              <div class="demo-head"><span class="demo-title">Demo &middot; Prompt builder</span><span class="tag amber" data-demo-status="m2-d-prompt">+30 XP</span></div>
+              <div class="demo-head"><span class="demo-title">Demo &middot; Prompt builder</span><span class="demo-xp" data-demo-status="m2-d-prompt">+30 XP</span></div>
               <div class="demo-body">
                 <p class="goal"><strong>Concept:</strong> each part of a prompt gives the model more to work with. Turn parts on and choose options, and watch the prompt and its strength change. Reach &ldquo;Strong&rdquo; to complete the demo.</p>
                 <div class="pb-wrap">
@@ -283,7 +285,7 @@
             </dl>
 
             <div class="demo" id="demo-fact">
-              <div class="demo-head"><span class="demo-title">Demo &middot; Fact-check the AI</span><span class="tag amber" data-demo-status="m2-d-fact">+30 XP</span></div>
+              <div class="demo-head"><span class="demo-title">Demo &middot; Fact-check the AI</span><span class="demo-xp" data-demo-status="m2-d-fact">+30 XP</span></div>
               <div class="demo-body">
                 <p class="goal"><strong>Concept:</strong> AI answers mix true and false claims in the same confident voice. A student asked a chatbot about the Great Wall of China. Click every sentence you think is <strong>false or unverifiable</strong>, then check your answers.</p>
                 <div class="ai-answer" id="fact-answer"><span class="who">AI chatbot response</span></div>
@@ -307,13 +309,13 @@
             <p><strong>Academic integrity</strong> means the work you turn in honestly shows what <em>you</em> know and can do. AI makes the line feel blurry, but one question clears it up: <strong>&ldquo;Is AI helping me learn, or doing the learning for me?&rdquo;</strong></p>
             <p>Rules differ between schools, teachers, and even assignments. Many teachers use a simple traffic-light system:</p>
             <div class="grid grid-3" style="margin:22px 0">
-              <div class="card" style="border-top:3px solid var(--ok)"><span class="tag green">Green</span><h4 style="margin-top:12px">AI allowed</h4><p style="font-size:0.95rem">The teacher said AI is fine for this task. You may still need to disclose it.</p></div>
-              <div class="card" style="border-top:3px solid var(--xp)"><span class="tag amber">Yellow</span><h4 style="margin-top:12px">Ask first</h4><p style="font-size:0.95rem">The rules don&rsquo;t say. Ask your teacher before you use AI. Not knowing is not an excuse.</p></div>
-              <div class="card" style="border-top:3px solid var(--bad)"><span class="tag red">Red</span><h4 style="margin-top:12px">Not allowed</h4><p style="font-size:0.95rem">Tests, work that must be your own, or any time the teacher said no AI.</p></div>
+              <div class="card"><span class="light ok">Green light</span><h4>AI allowed</h4><p style="font-size:0.95rem">The teacher said AI is fine for this task. You may still need to disclose it.</p></div>
+              <div class="card"><span class="light ask">Yellow light</span><h4>Ask first</h4><p style="font-size:0.95rem">The rules don&rsquo;t say. Ask your teacher before you use AI. Not knowing is not an excuse.</p></div>
+              <div class="card"><span class="light no">Red light</span><h4>Not allowed</h4><p style="font-size:0.95rem">Tests, work that must be your own, or any time the teacher said no AI.</p></div>
             </div>
 
             <div class="demo" id="demo-sort">
-              <div class="demo-head"><span class="demo-title">Demo &middot; Where&rsquo;s the line?</span><span class="tag amber" data-demo-status="m3-d-sort">+30 XP</span></div>
+              <div class="demo-head"><span class="demo-title">Demo &middot; Where&rsquo;s the line?</span><span class="demo-xp" data-demo-status="m3-d-sort">+30 XP</span></div>
               <div class="demo-body">
                 <p class="goal"><strong>Concept:</strong> the same tool can be fine or dishonest depending on how and when you use it. For each situation, decide: usually okay, ask your teacher first, or not okay. Assume the teacher has not given AI rules unless the scenario says so.</p>
                 <div class="scenario-card" aria-live="polite">
@@ -340,7 +342,7 @@
             <p>Remember: an AI is not a credible source of facts. Citing it shows <em>that</em> you used it. It does not make what it said true. Facts still need real sources.</p>
 
             <div class="demo" id="demo-cite">
-              <div class="demo-head"><span class="demo-title">Demo &middot; AI citation builder</span><span class="tag amber" data-demo-status="m3-d-cite">+30 XP</span></div>
+              <div class="demo-head"><span class="demo-title">Demo &middot; AI citation builder</span><span class="demo-xp" data-demo-status="m3-d-cite">+30 XP</span></div>
               <div class="demo-body">
                 <p class="goal"><strong>Concept:</strong> a proper AI citation records the tool, its maker, the version, the date, and what you asked. Fill in the fields to build MLA and APA citations plus a disclosure statement you can adapt.</p>
                 <div class="cite-grid">
@@ -384,7 +386,7 @@
             <p>A simple rule: <strong>don&rsquo;t type anything into an AI that you wouldn&rsquo;t be okay seeing on a public poster.</strong> That especially includes other people&rsquo;s information, which isn&rsquo;t yours to share.</p>
 
             <div class="demo" id="demo-privacy">
-              <div class="demo-head"><span class="demo-title">Demo &middot; Safe to share?</span><span class="tag amber" data-demo-status="m3-d-privacy">+30 XP</span></div>
+              <div class="demo-head"><span class="demo-title">Demo &middot; Safe to share?</span><span class="demo-xp" data-demo-status="m3-d-privacy">+30 XP</span></div>
               <div class="demo-body">
                 <p class="goal"><strong>Concept:</strong> some information should never go into an AI chat. Check every item you should <strong>not</strong> share, then reveal the answers.</p>
                 <div class="share-list" id="share-list"></div>
@@ -414,10 +416,10 @@
             <h2>When not to use AI</h2>
             <p>Sometimes the most skillful choice is to leave AI out. Skip it when:</p>
             <div class="grid grid-2" style="margin:22px 0">
-              <div class="card marks"><h4>The struggle is the point</h4><p style="font-size:0.95rem">Practice problems, first drafts, and reading assignments build skills. Outsourcing them skips the part that makes you better.</p></div>
-              <div class="card marks"><h4>It&rsquo;s supposed to be you</h4><p style="font-size:0.95rem">Personal essays, reflections, and college application essays are about your voice and experiences.</p></div>
-              <div class="card marks"><h4>You can&rsquo;t check the answer</h4><p style="font-size:0.95rem">If you have no way to verify the output, you have no way to catch a hallucination.</p></div>
-              <div class="card marks"><h4>It&rsquo;s serious or personal</h4><p style="font-size:0.95rem">For health, safety, legal, or emotional problems, talk to a trusted adult, school counselor, or professional. AI is not a substitute.</p></div>
+              <div class="card"><h4>The struggle is the point</h4><p style="font-size:0.95rem">Practice problems, first drafts, and reading assignments build skills. Outsourcing them skips the part that makes you better.</p></div>
+              <div class="card"><h4>It&rsquo;s supposed to be you</h4><p style="font-size:0.95rem">Personal essays, reflections, and college application essays are about your voice and experiences.</p></div>
+              <div class="card"><h4>You can&rsquo;t check the answer</h4><p style="font-size:0.95rem">If you have no way to verify the output, you have no way to catch a hallucination.</p></div>
+              <div class="card"><h4>It&rsquo;s serious or personal</h4><p style="font-size:0.95rem">For health, safety, legal, or emotional problems, talk to a trusted adult, school counselor, or professional. AI is not a substitute.</p></div>
             </div>
             <h3>Your 4-question check before using AI</h3>
             <ol>
@@ -463,10 +465,6 @@
             <li><a href="plan.html">Plan for Completion</a></li>
           </ul>
         </div>
-      </div>
-      <div class="footer-bottom">
-        <p>TSA High School Webmaster entry &middot; <span id="year">2026</span></p>
-        <p>No accounts. No tracking.</p>
       </div>
     </div>
   </footer>

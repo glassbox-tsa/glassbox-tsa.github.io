@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Plan for Completion | Glassbox</title>
   <meta name="description" content="Glassbox Plan for Completion: current status, next steps, and development timeline.">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#f4efe8">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span></div>
+  <div class="grain" aria-hidden="true"></div>
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="Glassbox home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 7v13l-12 7-12-7v-13z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5l12 7 12-7M16 16.5v13" fill="none" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="#0b6e79"/></svg><span>Glassbox</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -29,123 +31,95 @@
 
   <main id="main">
     <section class="page-hero">
-      <canvas class="dots-bg" aria-hidden="true"></canvas>
       <div class="container">
-        <h1>Plan for Completion</h1>
-        <p class="lede">Where Glassbox stands today, what we will do next, and when. Our goal is a fully tested, polished site ready for regionals, then state in Fort Worth, then nationals.</p>
-        <div class="module-meta"><span class="tag green">Status: complete baseline live</span><span class="tag">Last updated: December 9, 2026</span></div>
+        <h1 class="split">Plan for <em>completion</em></h1>
+        <p class="lede">Where Glassbox is now, what we&rsquo;re doing next, and when. Updated December 2026.</p>
       </div>
     </section>
 
     <div class="container">
       <section class="section" aria-labelledby="status-title">
-        <div class="section-head">
-          <h2 id="status-title">What is done</h2>
-        </div>
-        <div class="grid grid-3">
-          <div class="card marks"><span class="tag green">Done</span><h3 style="margin-top:12px">Three learning modules</h3><p>How AI Works, AI Tools and Techniques, and Using AI Ethically: 14 lessons, 7 interactive demos, and 3 knowledge checks.</p></div>
-          <div class="card marks"><span class="tag green">Done</span><h3 style="margin-top:12px">Gamification</h3><p>XP, six levels, twelve badges, a daily streak, a progress dashboard, and a reset button. Progress saves in the browser.</p></div>
-          <div class="card marks"><span class="tag green">Done</span><h3 style="margin-top:12px">Site foundation</h3><p>Responsive layout, visual design system, About page, References page with all four required items, and live hosting on GitHub Pages.</p></div>
+        <div class="section-head reveal">
+          <h2 id="status-title">Where we <em>are</em></h2>
+          <p>The full site is built and live. All three modules work end to end: fourteen lessons, seven interactive demos, and a knowledge check for each module. Progress, levels, and badges save in the browser. The References page has all four required items, though the two PDFs are still drafts.</p>
         </div>
       </section>
 
       <section class="section" aria-labelledby="next-title">
-        <div class="section-head">
-          <h2 id="next-title">What we will do next, in priority order</h2>
-          <p>Ordered by impact on the competition rubric: theme and content first, then design, then function and documentation.</p>
+        <div class="section-head reveal">
+          <h2 id="next-title">What&rsquo;s <em>next</em></h2>
+          <p>In order of how much each step affects our score.</p>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">#</th><th scope="col">Next step</th><th scope="col">Why it matters</th><th scope="col">Done when</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td><strong>Review In-House judge feedback</strong> and turn every comment into a task</td><td>Fixes the issues judges actually notice</td><td>Every comment has a fix or a written reason</td></tr>
-              <tr><td>2</td><td><strong>Match the official TSA theme brief line by line</strong></td><td>Theme and Theme Challenges are worth the most points</td><td>Each required part of the brief maps to a page or feature</td></tr>
-              <tr><td>3</td><td><strong>Student user testing</strong> with 8&ndash;10 classmates in grades 9&ndash;12</td><td>Proves the site works for its real audience</td><td>Survey results are recorded and top 5 issues are fixed</td></tr>
-              <tr><td>4</td><td><strong>Content accuracy review</strong> with a teacher, and fact checks against every cited source</td><td>Accurate content is the point of an AI literacy site</td><td>Every fact traces to a source on the References page</td></tr>
-              <tr><td>5</td><td><strong>Design polish</strong>: refine illustrations, spacing, and motion based on our style guide</td><td>Graphics and Color Scheme is scored on quality and interactivity</td><td>Team signs off on every page at phone, tablet, and desktop sizes</td></tr>
-              <tr><td>6</td><td><strong>Cross-browser and device testing</strong> on Chrome, Edge, Firefox, Safari, iOS, and Android</td><td>Required by the rules; broken features cost points</td><td>Test log shows every demo working on every browser</td></tr>
-              <tr><td>7</td><td><strong>Accessibility and performance audit</strong> (Lighthouse and WAVE)</td><td>Better usability for every student</td><td>Accessibility score of 95 or higher; no contrast errors</td></tr>
-              <tr><td>8</td><td><strong>Finalize documents</strong>: signed Student Copyright Checklist and final Resources and AI Reflection</td><td>All four reference items are required</td><td>Final PDFs are uploaded and linked</td></tr>
-              <tr><td>9</td><td><strong>Zero-defect check</strong>: links, images, spelling, and grammar</td><td>Broken links and typos are easy points to lose</td><td>Automated link check passes; two people proofread every page</td></tr>
-              <tr><td>10</td><td><strong>Interview preparation</strong>: explain the design process, code, and AI use</td><td>The semifinal interview is worth 50 points</td><td>Each member can explain any part of the site</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <ol class="next-list reveal-stagger">
+          <li><h3>Act on In-House feedback</h3><p>Turn every judge comment into a fix, or a written reason we kept it.</p></li>
+          <li><h3>Match the official theme brief</h3><p>Check each requirement of the TSA brief against a page or feature, and fill any gap.</p></li>
+          <li><h3>Test with real students</h3><p>Watch 8 to 10 classmates use the site, survey them, and fix the top five problems.</p></li>
+          <li><h3>Fact-check every lesson</h3><p>Have a teacher review the content, and trace each fact to a source on our References page.</p></li>
+          <li><h3>Polish the design</h3><p>Refine illustrations, spacing, and motion at phone, tablet, and desktop sizes.</p></li>
+          <li><h3>Test every browser</h3><p>Chrome, Edge, Firefox, Safari, iOS, and Android, with a written test log.</p></li>
+          <li><h3>Finish our documents</h3><p>Fill in the official Student Copyright Checklist and Resources and AI Reflection forms.</p></li>
+          <li><h3>Prepare for the interview</h3><p>Each of us practices explaining the design, the code, and how we used AI.</p></li>
+        </ol>
       </section>
 
       <section class="section" aria-labelledby="time-title">
-        <div class="section-head">
-          <h2 id="time-title">December 2026 to June 2027</h2>
-          <p>We build in short cycles: plan, build, test, and improve. Each phase ends with a working, live version of the site, so the public URL is never broken.</p>
+        <div class="section-head reveal">
+          <h2 id="time-title">Timeline</h2>
+          <p>Each phase ends with a working site, so the live link is never broken.</p>
         </div>
-        <ol class="timeline">
+        <ol class="timeline reveal">
           <li class="done">
             <span class="when">Fall 2026</span>
             <h3>Research and planning</h3>
-            <ul><li>Studied the theme, the rubric, and existing AI learning sites.</li><li>Chose the name and concept, sketched a site map, and set up the code repository.</li></ul>
+            <p>Studied the theme, the rubric, and other AI learning sites. Chose the name and concept and sketched a site map.</p>
           </li>
           <li class="done">
-            <span class="when">Early Dec 2026</span>
-            <h3>Baseline build and In-House submission</h3>
-            <ul><li>Built all pages, three modules, seven demos, quizzes, and the progress system.</li><li>Published the References page and this Plan for Completion.</li></ul>
+            <span class="when">Early December 2026</span>
+            <h3>Full build and In-House</h3>
+            <p>Built every page, module, demo, and quiz, plus the progress system.</p>
           </li>
           <li class="now">
-            <span class="when">Dec 10 &ndash; 20, 2026</span>
+            <span class="when">December 10&ndash;20</span>
             <h3>Feedback and fixes</h3>
-            <ul><li>Review In-House feedback and fix every issue.</li><li>Map the official theme brief to the site and fill any gaps.</li><li>First full cross-browser test pass.</li></ul>
+            <p>Fix everything from In-House, match the theme brief, and run our first full browser test.</p>
           </li>
           <li>
-            <span class="when">Dec 21, 2026 &ndash; Jan 4, 2027 (winter break)</span>
-            <h3>User testing and content review</h3>
-            <ul><li>Run user tests with classmates and record results.</li><li>Teacher review of lesson accuracy.</li><li>Finalize the Student Copyright Checklist and AI Reflection.</li></ul>
+            <span class="when">Winter break</span>
+            <h3>Student testing and content review</h3>
+            <p>Run user tests, get a teacher&rsquo;s review, and finish both documents.</p>
           </li>
           <li>
-            <span class="when">Jan 2027</span>
-            <h3>Polish and regional submission</h3>
-            <ul><li>Apply user-testing fixes and final design polish.</li><li>Accessibility, performance, link, and spelling audits.</li><li>Submit for the Texas TSA regional conference by our chapter&rsquo;s deadline.</li></ul>
+            <span class="when">January 2027</span>
+            <h3>Regionals</h3>
+            <p>Final polish, accessibility and link checks, then submit by our chapter&rsquo;s deadline.</p>
           </li>
           <li>
-            <span class="when">Feb &ndash; Mar 2027</span>
+            <span class="when">February&ndash;March</span>
             <h3>Improve for state</h3>
-            <ul><li>Act on regional judge feedback.</li><li>Expand content where testing shows students want more depth.</li><li>Practice the interview with mock judges.</li></ul>
+            <p>Use regional feedback, deepen content where testers wanted more, and practice the interview.</p>
           </li>
           <li>
-            <span class="when">Apr 2027</span>
-            <h3>Texas TSA State Conference (Fort Worth)</h3>
-            <ul><li>Final pre-conference test on every browser and device.</li><li>Present and interview.</li></ul>
+            <span class="when">April 2027</span>
+            <h3>State conference, Fort Worth</h3>
+            <p>Final test on every device, then compete.</p>
           </li>
           <li>
-            <span class="when">May &ndash; June 2027</span>
-            <h3>Nationals preparation</h3>
-            <ul><li>Apply state feedback and update content with the latest AI research.</li><li>Compete at the National TSA Conference.</li></ul>
+            <span class="when">May&ndash;June 2027</span>
+            <h3>Nationals</h3>
+            <p>Update content with the newest AI research and compete at the national conference.</p>
           </li>
         </ol>
       </section>
 
-      <section class="section" aria-labelledby="team-title">
-        <div class="section-head">
-          <h2 id="team-title">Roles and risk plan</h2>
+      <section class="section" aria-labelledby="risk-title">
+        <div class="section-head reveal">
+          <h2 id="risk-title">If something goes <em>wrong</em></h2>
         </div>
-        <div class="grid grid-2">
-          <div class="card marks">
-            <h3>Team roles</h3>
-            <ul>
-              <li><strong>Project lead:</strong> schedule, task tracking, and final checks against the rubric.</li>
-              <li><strong>Content lead:</strong> lesson writing, research, fact-checking, and citations.</li>
-              <li><strong>Design lead:</strong> sketches, wireframes, style guide, and graphics.</li>
-              <li><strong>Development and testing lead:</strong> code, cross-browser testing, and deployment.</li>
-            </ul>
-            <p>Everyone reviews every page, and everyone must be able to explain the code in the interview.</p>
-          </div>
-          <div class="card marks">
-            <h3>Risks and how we handle them</h3>
-            <ul>
-              <li><strong>AI facts go out of date:</strong> we re-check sources before each conference.</li>
-              <li><strong>A change breaks the live site:</strong> we test every change before publishing, and Git lets us roll back instantly.</li>
-              <li><strong>Browser differences:</strong> we use standard HTML, CSS, and JavaScript with no plugins, and test on every major browser.</li>
-              <li><strong>Busy weeks:</strong> deadlines are set one week early to leave buffer time.</li>
-            </ul>
-          </div>
+        <div class="grid grid-2 reveal-stagger">
+          <div class="card"><h3>AI facts go out of date</h3><p>We re-check every source before each conference.</p></div>
+          <div class="card"><h3>An update breaks the site</h3><p>We test before publishing, and Git lets us roll back in seconds.</p></div>
+          <div class="card"><h3>A browser behaves differently</h3><p>We use only standard HTML, CSS, and JavaScript, and test on all of them.</p></div>
+          <div class="card"><h3>A busy week</h3><p>We set every internal deadline a week early.</p></div>
         </div>
       </section>
     </div>
@@ -175,10 +149,6 @@
             <li><a href="plan.html">Plan for Completion</a></li>
           </ul>
         </div>
-      </div>
-      <div class="footer-bottom">
-        <p>TSA High School Webmaster entry &middot; <span id="year">2026</span></p>
-        <p>No accounts. No tracking.</p>
       </div>
     </div>
   </footer>

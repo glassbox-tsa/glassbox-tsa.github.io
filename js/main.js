@@ -245,11 +245,28 @@
     }).join("");
   }
 
+  /* The Glassbox level indicator: a glass cube that fills with light.
+     pct (0 to 1) is progress toward the next level; the liquid rises with it. */
+  var cubeN = 0;
+  function cubeSVG(pct) {
+    var id = "cube" + (cubeN++);
+    var y = 4 + (1 - pct) * 34; // top of the liquid inside the 40x40 box
+    return '<svg class="xp-cube" viewBox="0 0 40 40" aria-hidden="true"><defs>' +
+      '<clipPath id="' + id + 'c"><path d="M20 2.5l16 9.2v18.6L20 39.5 4 30.3V11.7z"/></clipPath>' +
+      '<linearGradient id="' + id + 'g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0b6e79"/><stop offset=".55" stop-color="#8fdde2"/><stop offset="1" stop-color="#c9b8ff"/></linearGradient>' +
+      '<linearGradient id="' + id + 's" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient></defs>' +
+      '<g clip-path="url(#' + id + 'c)"><rect width="40" height="40" fill="rgba(255,255,255,.35)"/>' +
+      '<g class="liquid" style="transform:translateY(' + y.toFixed(1) + 'px)"><path class="wave" fill="url(#' + id + 'g)" d="M0 1 Q5 -1.5 10 1 T20 1 T30 1 T40 1 T50 1 T60 1 V40 H0Z"/></g>' +
+      '<path d="M4 11.7L20 21l16-9.3" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1"/></g>' +
+      '<path d="M20 2.5l16 9.2v18.6L20 39.5 4 30.3V11.7z" fill="none" stroke="url(#' + id + 's)" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path d="M20 21v18.5" stroke="rgba(255,255,255,.55)" stroke-width="1"/></svg>';
+  }
+
   function levelCardHTML() {
     var L = levelFor(state.xp);
     var badgeCount = Object.keys(state.badges).length;
-    return '<p class="mono">LEVEL ' + L.num + " OF " + LEVELS.length + "</p>" +
-      '<div class="big">' + L.name + "</div>" +
+    return '<div class="level-hero">' + cubeSVG(L.next ? L.pct : 1) + '<div><p class="mono">LEVEL ' + L.num + " OF " + LEVELS.length + "</p>" +
+      '<div class="big">' + L.name + "</div></div></div>" +
       '<div class="progress-bar" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(L.pct * 100) + '"><span style="width:' + (L.pct * 100) + '%"></span></div>' +
       '<p class="mono">' + (L.next ? state.xp + " XP · " + (L.next.min - state.xp) + " XP to " + L.next.name : state.xp + " XP · Max level reached. The box is fully clear.") + "</p>" +
       '<div class="stat-row"><div><b>' + state.xp + "</b><span>Total XP</span></div><div><b>" + badgeCount + "/" + BADGES.length + "</b><span>Badges</span></div><div><b>" + state.streak.count + "</b><span>Day streak</span></div></div>";
@@ -259,7 +276,14 @@
     var chip = $(".xp-chip");
     if (!chip) return;
     var L = levelFor(state.xp);
-    $(".xp-text", chip).textContent = "LVL " + L.num + " · " + state.xp + " XP";
+    if (!$(".xp-cube", chip)) {
+      chip.innerHTML = cubeSVG(0) + '<span class="xp-meta"><span class="xp-level"></span><span class="xp-num"></span></span>';
+    }
+    // Let the liquid rise smoothly to the new level of progress.
+    var liquid = $(".liquid", chip), y = 4 + (1 - (L.next ? L.pct : 1)) * 34;
+    requestAnimationFrame(function () { liquid.style.transform = "translateY(" + y.toFixed(1) + "px)"; });
+    $(".xp-level", chip).textContent = L.name;
+    $(".xp-num", chip).textContent = "LV " + L.num + " \u00b7 " + state.xp + " XP";
     chip.setAttribute("aria-label", "Open your progress: level " + L.num + ", " + L.name + ", " + state.xp + " XP");
   }
 
@@ -275,7 +299,7 @@
 
   function renderDashboard() {
     var lv = $("#dash-level");
-    if (lv) lv.innerHTML = levelCardHTML() + glassSVG(levelFor(state.xp).index);
+    if (lv) lv.innerHTML = levelCardHTML();
     var mods = $("#dash-modules");
     if (mods) mods.innerHTML = moduleRowsHTML();
     var bd = $("#dash-badges");
@@ -311,8 +335,8 @@
     $all("[data-demo-status]").forEach(function (el) {
       var id = el.getAttribute("data-demo-status");
       var done = !!state.done[id];
-      el.className = "tag " + (done ? "green" : "amber");
-      el.textContent = done ? "Completed ✓" : "+" + ACTIVITIES[id].xp + " XP";
+      el.className = "demo-xp" + (done ? " done" : "");
+      el.textContent = done ? "\u2713 Done" : "+" + ACTIVITIES[id].xp + " XP";
     });
   }
 
@@ -539,11 +563,81 @@
     requestAnimationFrame(frame);
   }
 
+  /* ---------- 7. Living page effects ---------- */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Split headline text into words so each word can rise in turn.
+  function splitHeadings() {
+    $all(".split").forEach(function (h) {
+      var n = 0;
+      (function walk(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+              var w = document.createElement("span"); w.className = "w";
+              var inner = document.createElement("span"); inner.textContent = part; inner.style.setProperty("--i", n++);
+              w.appendChild(inner); frag.appendChild(w);
+            });
+            c.parentNode.replaceChild(frag, c);
+          } else if (c.nodeType === 1 && c.tagName !== "BR") walk(c);
+        });
+      })(h);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add("is-in"); }); });
+    });
+  }
+
+  // Count numbers up from zero when they scroll into view.
+  function countUps() {
+    var els = $all("[data-count]");
+    if (!els.length || !("IntersectionObserver" in window) || reduceMotion) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, end = +el.getAttribute("data-count"), suf = el.getAttribute("data-suffix") || "", t0 = performance.now();
+        (function tick(now) {
+          var k = Math.min(1, (now - t0) / 1600), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(end * e) + suf;
+          if (k < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    els.forEach(function (el) { el.textContent = "0" + (el.getAttribute("data-suffix") || ""); io.observe(el); });
+  }
+
+  // The light in the background leans toward the pointer, and glass cards catch it.
+  function livingLight() {
+    var amb = $(".ambient");
+    if (!amb || reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
+    var tx = 0, ty = 0, x = 0, y = 0, raf = null;
+    window.addEventListener("pointermove", function (e) {
+      tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5;
+      if (!raf) raf = requestAnimationFrame(step);
+      var card = e.target.closest && e.target.closest(".card");
+      if (card) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--px", (e.clientX - r.left) + "px");
+        card.style.setProperty("--py", (e.clientY - r.top) + "px");
+      }
+    }, { passive: true });
+    function step() {
+      x += (tx - x) * 0.06; y += (ty - y) * 0.06;
+      amb.style.setProperty("--mx", x.toFixed(3)); amb.style.setProperty("--my", y.toFixed(3));
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(step) : null;
+    }
+  }
+
   /* ---------- Boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initChrome();
     initRail();
     $all("canvas.dots-bg").forEach(dotGrid);
+    splitHeadings();
+    countUps();
+    livingLight();
     renderAll();
   });
 

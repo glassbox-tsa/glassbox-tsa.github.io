@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>References | Glassbox</title>
   <meta name="description" content="Sources, frameworks, copyright permissions, Student Copyright Checklist, and Resources and AI Reflection for Glassbox.">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#f4efe8">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span></div>
+  <div class="grain" aria-hidden="true"></div>
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="Glassbox home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 7v13l-12 7-12-7v-13z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5l12 7 12-7M16 16.5v13" fill="none" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="#0b6e79"/></svg><span>Glassbox</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -29,17 +31,12 @@
 
   <main id="main">
     <section class="page-hero">
-      <canvas class="dots-bg" aria-hidden="true"></canvas>
       <div class="container">
-        <h1>References</h1>
-        <p class="lede">Every source, tool, and permission behind Glassbox, plus our competition documents. This page includes all four required items: sources, copyright permissions, the Student Copyright Checklist, and our Resources and AI Reflection.</p>
-        <div class="module-meta">
-          <a class="tag teal" href="#sources">1 &middot; Sources</a>
-          <a class="tag teal" href="#permissions">2 &middot; Copyright and permissions</a>
-          <a class="tag teal" href="#checklist">3 &middot; Student Copyright Checklist</a>
-          <a class="tag teal" href="#reflection">4 &middot; Resources and AI Reflection</a>
-          <a class="tag" href="#tech">Frameworks and tools</a>
-        </div>
+        <h1 class="split"><em>References</em></h1>
+        <p class="lede">Every source, tool, and permission behind Glassbox, plus our competition documents.</p>
+        <nav class="ref-nav" aria-label="On this page">
+          <a href="#sources">Sources</a><a href="#tech">Frameworks and tools</a><a href="#permissions">Permissions</a><a href="#checklist">Copyright Checklist</a><a href="#reflection">AI Reflection</a>
+        </nav>
       </div>
     </section>
 
@@ -118,11 +115,11 @@
           <h2 id="perm-title">Copyright and written permissions</h2>
         </div>
         <div class="grid grid-2">
-          <div class="card marks">
+          <div class="card">
             <h3>Original work</h3>
             <p>All graphics on Glassbox (the logo, illustrations, badges, diagrams, and animations) are original. They were drawn in code (SVG, CSS, and the HTML canvas) specifically for this site. The site uses no stock photos, clip art, video, or audio.</p>
           </div>
-          <div class="card marks">
+          <div class="card">
             <h3>Permissions</h3>
             <p>Glassbox contains no copyrighted material that requires written permission. Fonts are used under the SIL Open Font License, which allows free use on websites. Product names (such as ChatGPT, Gemini, Claude, and Copilot) are trademarks of their owners and are mentioned only for educational identification. Short factual statements from sources are paraphrased and cited above.</p>
           </div>
@@ -135,7 +132,7 @@
           <h2 id="docs-title">Competition documents</h2>
         </div>
         <div class="grid grid-2">
-          <div class="card marks doc-card">
+          <div class="card doc-card">
             <div class="doc-icon" aria-hidden="true">PDF</div>
             <div>
               <h3>Student Copyright Checklist</h3>
@@ -143,7 +140,7 @@
               <a class="btn btn-sm" href="assets/docs/student-copyright-checklist.pdf">Open the checklist (PDF)</a>
             </div>
           </div>
-          <div class="card marks doc-card" id="reflection">
+          <div class="card doc-card" id="reflection">
             <div class="doc-icon" aria-hidden="true">PDF</div>
             <div>
               <h3>Resources and AI Reflection</h3>
@@ -180,10 +177,6 @@
             <li><a href="plan.html">Plan for Completion</a></li>
           </ul>
         </div>
-      </div>
-      <div class="footer-bottom">
-        <p>TSA High School Webmaster entry &middot; <span id="year">2026</span></p>
-        <p>No accounts. No tracking.</p>
       </div>
     </div>
   </footer>
