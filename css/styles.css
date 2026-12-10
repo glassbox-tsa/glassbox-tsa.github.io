@@ -741,7 +741,9 @@ h1 { font-size: clamp(3.1rem, 8.4vw, 6.8rem); }
 h2 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
 h3, h4 { font-family: var(--font-body); font-weight: 700; letter-spacing: -0.015em; }
 h1 em, h2 em {
-  font-style: italic; padding-right: 0.06em;
+  /* Italic letters lean past their box; extra padding keeps the gradient
+     (clipped to the text) from cutting off the last letter. */
+  font-style: italic; padding: 0 0.16em 0 0.04em; margin: 0 -0.1em 0 -0.04em;
   background: linear-gradient(100deg, #0b6e79 0%, #5a46b8 45%, #b4502a 90%);
   background-size: 200% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -755,7 +757,8 @@ h1 em, h2 em {
 .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .split .w > span { display: inline-block; transform: translateY(105%); transition: transform 0.9s var(--ease); transition-delay: calc(var(--i) * 60ms + 80ms); }
 .split.is-in .w > span { transform: none; }
-.split em .w > span { padding-right: 0.06em; }
+.split em .w { margin-right: -0.1em; margin-left: -0.04em; }
+.split em .w > span { padding: 0 0.16em 0 0.04em; }
 
 /* ---- Header: clear glass ---- */
 .site-header { background: transparent; }
