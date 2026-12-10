@@ -64,7 +64,11 @@
     html += '<div class="cl-foot"><label class="switch"><input type="checkbox" id="unlock-all"' + (GB.getUnlockAll() ? " checked" : "") +
       '><span class="switch-track" aria-hidden="true"></span><span>Unlock all lessons</span></label></div>';
     list.innerHTML = html;
-    $("unlock-all").addEventListener("change", function (e) { GB.setUnlockAll(e.target.checked); });
+    $("unlock-all").addEventListener("change", function (e) {
+      GB.setUnlockAll(e.target.checked);
+      // Turning the switch off while viewing a locked lesson: go back to the next open one.
+      if (!e.target.checked && current >= 0 && !isUnlocked(current)) show(firstOpen());
+    });
     if (current >= 0) $("cnt-pos").textContent = "Module " + steps[current].m + " · " + lessonLabel(current);
   }
 
@@ -84,7 +88,7 @@
     var right;
     if (s.kind === "lesson" && !isDone(current)) {
       right = '<button class="btn btn-accent" type="button" data-complete-step>Complete and continue &rarr;</button>';
-    } else if (s.kind === "quiz" && !isDone(current)) {
+    } else if (s.kind === "quiz" && !isDone(current) && !(next && GB.getUnlockAll())) {
       right = '<span class="pager-note">Pass the check to continue</span>';
     } else if (next) {
       right = '<button class="btn" type="button" data-go="' + (current + 1) + '">' + (next.m !== s.m ? "Start Module " + next.m : "Next") + " &rarr;</button>";
@@ -104,7 +108,14 @@
       GB.toast("Finish the lesson before it to unlock this one", "🔒");
       i = firstOpen();
     }
-    if (i === current || busy) { if (i === current) renderChrome(); return; }
+    if (i === current || busy) {
+      if (i === current) {
+        // Redirected from a locked lesson back to this one: fix the address bar too.
+        if (location.hash.slice(1) !== steps[i].id && history.replaceState) history.replaceState(null, "", "#" + steps[i].id);
+        renderChrome();
+      }
+      return;
+    }
     var prev = current >= 0 ? steps[current].el : null;
     current = i;
     if (history.replaceState) history.replaceState(null, "", "#" + steps[i].id);
@@ -167,7 +178,7 @@
     });
     // Progress changed (lesson done, quiz passed, reset): refresh locks and bars.
     document.addEventListener("gb:change", function () { if (current >= 0) renderChrome(); });
-    document.addEventListener("gb:reset", function () { current = -1; steps.forEach(function (s) { s.el.classList.remove("is-active"); }); show(0, { initial: true }); });
+    document.addEventListener("gb:reset", function () { current = -1; busy = false; steps.forEach(function (s) { s.el.classList.remove("is-active"); }); show(0, { initial: true }); });
 
     var toggle = document.querySelector(".course-nav-toggle");
     toggle.addEventListener("click", function () {

@@ -967,3 +967,22 @@ select, input[type="text"], input[type="date"], textarea { border-radius: 12px; 
 
 /* Performance: looping decorations pause while off screen (class set by js/main.js). */
 .is-offscreen, .is-offscreen::before, .is-offscreen::after, .is-offscreen * { animation-play-state: paused !important; }
+
+/* ---- Level cube: the glass clears as the level rises ---- */
+.xp-cube .shell { transition: fill 0.9s var(--ease); }
+.xp-cube .glint { transition: opacity 0.9s var(--ease); }
+.xp-cube .liquid { transition: transform 1.2s var(--ease), opacity 0.9s var(--ease); }
+.xp-cube.lv-1 .shell { fill: rgba(17, 18, 25, 0.9); }       /* Black Box: you can barely see inside */
+.xp-cube.lv-1 .glint { opacity: 0.25; }
+.xp-cube.lv-2 .shell { fill: rgba(44, 46, 58, 0.62); }      /* Smoked Glass */
+.xp-cube.lv-2 .glint { opacity: 0.4; }
+.xp-cube.lv-3 .shell { fill: rgba(250, 250, 252, 0.5); }    /* Frosted Glass */
+.xp-cube.lv-3 .liquid { opacity: 0.8; }
+.xp-cube.lv-4 .shell { fill: rgba(11, 110, 121, 0.26); }    /* Tinted Glass */
+.xp-cube.lv-5 .shell { fill: rgba(255, 255, 255, 0.08); }   /* Clear Glass */
+.xp-cube.lv-6 .shell { fill: rgba(255, 255, 255, 0); }      /* Glass Box: fully clear and glowing */
+.xp-cube.lv-6 { filter: drop-shadow(0 0 6px rgba(143, 221, 226, 0.9)); }
+.level-hero .xp-cube.lv-6 { filter: drop-shadow(0 0 20px rgba(143, 221, 226, 0.8)); }
+/* Demo color picker: keep labels on one line in narrow columns */
+.class-pick { flex-wrap: wrap; }
+.class-pick button { white-space: nowrap; min-width: max-content; }

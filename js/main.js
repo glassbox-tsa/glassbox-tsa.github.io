@@ -245,18 +245,22 @@
     }).join("");
   }
 
-  /* The Glassbox level indicator: a glass cube that fills with light.
-     pct (0 to 1) is progress toward the next level; the liquid rises with it. */
+  /* The Glassbox level indicator: a cube whose glass gets clearer at each
+     level (black, smoked, frosted, tinted, clear, glowing), matching the
+     level names. Inside, liquid light rises with progress toward the next
+     level (pct, 0 to 1). The glass color comes from CSS (.lv-1 to .lv-6). */
   var cubeN = 0;
-  function cubeSVG(pct) {
+  function cubeSVG(pct, lv) {
     var id = "cube" + (cubeN++);
     var y = 4 + (1 - pct) * 34; // top of the liquid inside the 40x40 box
-    return '<svg class="xp-cube" viewBox="0 0 40 40" aria-hidden="true"><defs>' +
+    return '<svg class="xp-cube lv-' + lv + '" viewBox="0 0 40 40" aria-hidden="true"><defs>' +
       '<clipPath id="' + id + 'c"><path d="M20 2.5l16 9.2v18.6L20 39.5 4 30.3V11.7z"/></clipPath>' +
       '<linearGradient id="' + id + 'g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0b6e79"/><stop offset=".55" stop-color="#8fdde2"/><stop offset="1" stop-color="#c9b8ff"/></linearGradient>' +
       '<linearGradient id="' + id + 's" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient></defs>' +
       '<g clip-path="url(#' + id + 'c)"><rect width="40" height="40" fill="rgba(255,255,255,.35)"/>' +
       '<g class="liquid" style="transform:translateY(' + y.toFixed(1) + 'px)"><path class="wave" fill="url(#' + id + 'g)" d="M0 1 Q5 -1.5 10 1 T20 1 T30 1 T40 1 T50 1 T60 1 V40 H0Z"/></g>' +
+      '<rect class="shell" width="40" height="40"/>' +
+      '<path class="glint" d="M8 13.5l4 2.3v12l-4-2.3z" fill="rgba(255,255,255,.55)"/>' +
       '<path d="M4 11.7L20 21l16-9.3" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1"/></g>' +
       '<path d="M20 2.5l16 9.2v18.6L20 39.5 4 30.3V11.7z" fill="none" stroke="url(#' + id + 's)" stroke-width="1.4" stroke-linejoin="round"/>' +
       '<path d="M20 21v18.5" stroke="rgba(255,255,255,.55)" stroke-width="1"/></svg>';
@@ -265,7 +269,7 @@
   function levelCardHTML() {
     var L = levelFor(state.xp);
     var badgeCount = Object.keys(state.badges).length;
-    return '<div class="level-hero">' + cubeSVG(L.next ? L.pct : 1) + '<div><p class="mono">LEVEL ' + L.num + " OF " + LEVELS.length + "</p>" +
+    return '<div class="level-hero">' + cubeSVG(L.next ? L.pct : 1, L.num) + '<div><p class="mono">LEVEL ' + L.num + " OF " + LEVELS.length + "</p>" +
       '<div class="big">' + L.name + "</div></div></div>" +
       '<div class="progress-bar" role="progressbar" aria-label="Progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(L.pct * 100) + '"><span style="width:' + (L.pct * 100) + '%"></span></div>' +
       '<p class="mono">' + (L.next ? state.xp + " XP · " + (L.next.min - state.xp) + " XP to " + L.next.name : state.xp + " XP · Max level reached. The box is fully clear.") + "</p>" +
@@ -277,8 +281,9 @@
     if (!chip) return;
     var L = levelFor(state.xp);
     if (!$(".xp-cube", chip)) {
-      chip.innerHTML = cubeSVG(0) + '<span class="xp-meta"><span class="xp-level"></span><span class="xp-num"></span></span>';
+      chip.innerHTML = cubeSVG(0, L.num) + '<span class="xp-meta"><span class="xp-level"></span><span class="xp-num"></span></span>';
     }
+    $(".xp-cube", chip).setAttribute("class", "xp-cube lv-" + L.num);
     // Let the liquid rise smoothly to the new level of progress.
     var liquid = $(".liquid", chip), y = 4 + (1 - (L.next ? L.pct : 1)) * 34;
     requestAnimationFrame(function () { liquid.style.transform = "translateY(" + y.toFixed(1) + "px)"; });
@@ -309,16 +314,6 @@
       var p = moduleProgress(m);
       el.innerHTML = segments(m) + '<div class="row"><span>' + (p.done ? p.done + " of " + p.total + " done" : p.total + " steps") + "</span><span>" + (p.complete ? "Complete \u2713" : "") + "</span></div>";
     });
-  }
-
-  // The level graphic: a cube that gets clearer as the level rises.
-  function glassSVG(levelIndex) {
-    var o = 1 - levelIndex / (LEVELS.length - 1); // 1 = black, 0 = clear
-    var fill = "rgba(13,15,16," + (0.15 + o * 0.85).toFixed(2) + ")";
-    return '<svg class="level-glass" viewBox="0 0 200 200" aria-hidden="true">' +
-      '<path d="M100 20l70 40v80l-70 40-70-40V60z" fill="' + fill + '" stroke="#5fd4de" stroke-width="1.5"/>' +
-      '<path d="M30 60l70 40 70-40M100 100v80" fill="none" stroke="#5fd4de" stroke-width="1.5" opacity="0.8"/>' +
-      '<g fill="#5fd4de" opacity="' + (1 - o).toFixed(2) + '"><circle cx="78" cy="118" r="4"/><circle cx="100" cy="132" r="4"/><circle cx="122" cy="118" r="4"/><circle cx="100" cy="104" r="4"/></g></svg>';
   }
 
   function renderCompleteButtons() {
@@ -353,6 +348,8 @@
   function openDrawer(open) {
     var d = $("#progress-drawer"), bd = $(".drawer-backdrop"), chip = $(".xp-chip");
     if (!d) return;
+    var wasOpen = d.classList.contains("open");
+    if (wasOpen === open) return; // nothing to do (e.g. Escape with the drawer closed)
     d.classList.toggle("open", open);
     bd.classList.toggle("open", open);
     d.setAttribute("aria-hidden", open ? "false" : "true");
@@ -427,12 +424,13 @@
       if (prev === undefined || pct > prev) { state.quizBest[m] = pct; save(); }
       lastPct = 0;
       root.innerHTML = header() + '<div class="quiz-body q-enter"><div class="quiz-result"><div class="score">' + score + "/" + questions.length + "</div>" +
-        "<p>" + (pass ? "Passed. Nice work: you can explain this module to a friend now." : "Not quite 80% yet. Review the lessons above, then try again. Only your best score is kept.") + "</p>" +
+        "<p>" + (pass ? "Passed. Nice work: you can explain this module to a friend now." : "Not quite 80% yet. Look back through this module\u2019s lessons, then try again. Only your best score is kept.") + "</p>" +
         '<div class="btn-row"><button type="button" class="btn" data-retry>Try again</button>' +
         (pass ? (m < 3 ? '<a class="btn btn-accent" href="' + MODULES[m + 1].url + '">Start Module ' + (m + 1) + "</a>" : '<button class="btn btn-accent" type="button" data-open-progress>See your badges</button>') : "") +
         "</div></div></div>";
-      if (pass) award(id, "Passed Module " + m + " knowledge check");
-      else { checkBadges(false); save(); renderAll(); }
+      // award() does nothing on a retake of a passed check, so badges
+      // (like Perfect Score) and the best score still need refreshing here.
+      if (!(pass && award(id, "Passed Module " + m + " knowledge check"))) { checkBadges(false); save(); renderAll(); }
     }
     root.addEventListener("click", function (e) {
       var opt = e.target.closest(".quiz-opt");

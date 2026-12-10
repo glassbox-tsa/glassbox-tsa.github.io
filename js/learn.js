@@ -84,9 +84,17 @@
       }
     }
 
+    // Two examples closer than this (as a fraction of the board) would sit on
+    // top of each other, so the count would not match the dots you can see.
+    var MIN_GAP = 0.04;
+    function tooClose(x, y) {
+      return points.some(function (p) { return (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y) < MIN_GAP * MIN_GAP; });
+    }
     canvas.addEventListener("click", function (e) {
       var r = canvas.getBoundingClientRect();
-      points.push({ x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, c: current });
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (x < 0 || x > 1 || y < 0 || y > 1 || tooClose(x, y)) return; // ignore double-clicks on the same spot
+      points.push({ x: x, y: y, c: current });
       draw();
     });
     document.querySelectorAll(".class-pick button").forEach(function (b) {
@@ -98,9 +106,12 @@
 
     // Presets: two clusters, either balanced or with orange nearly missing.
     function cluster(cx, cy, n, c, spread) {
-      for (var i = 0; i < n; i++) {
+      // Place n separate examples, retrying any spot that would overlap another.
+      for (var i = 0, tries = 0; i < n && tries < 500; tries++) {
         var ang = Math.random() * 6.283, rad = Math.sqrt(Math.random()) * spread;
-        points.push({ x: cx + Math.cos(ang) * rad, y: cy + Math.sin(ang) * rad, c: c });
+        var x = cx + Math.cos(ang) * rad, y = cy + Math.sin(ang) * rad;
+        if (x < 0.03 || x > 0.97 || y < 0.03 || y > 0.97 || tooClose(x, y)) continue;
+        points.push({ x: x, y: y, c: c }); i++;
       }
     }
     document.getElementById("preset-balanced").addEventListener("click", function () {
@@ -160,7 +171,7 @@
     var temp = document.getElementById("temp"), tempOut = document.getElementById("temp-out");
     var sentenceEl = document.getElementById("tok-sentence"), listEl = document.getElementById("tok-list");
     var note = document.getElementById("tok-note");
-    var words = [], added = 0, finished = false;
+    var words = [], added = 0, finished = false, pending = false;
 
     function options() {
       var last = words[words.length - 1];
@@ -191,7 +202,7 @@
         b.innerHTML = '<span class="w"></span><span class="bar"><span style="width:' + (o.p * 100).toFixed(1) + '%"></span></span><span class="pct">' + (o.p * 100).toFixed(0) + "%</span>";
         b.querySelector(".w").textContent = o.w === "." ? ". (end)" : o.w;
         b.setAttribute("aria-label", (o.w === "." ? "end the sentence" : o.w) + ", " + (o.p * 100).toFixed(0) + " percent");
-        b.addEventListener("click", function () { pick(o.w); });
+        b.addEventListener("click", function () { if (!pending) pick(o.w); });
         listEl.appendChild(b);
       });
     }
@@ -215,7 +226,7 @@
     }
 
     function auto() {
-      if (finished) return;
+      if (finished || pending) return; // one auto-pick at a time
       var opts = options(), r = Math.random(), acc = 0;
       for (var i = 0; i < opts.length; i++) {
         acc += opts[i].p;
@@ -226,11 +237,12 @@
     function flash(w) {
       var btn = listEl.querySelector('[data-w="' + w.replace(/"/g, "") + '"]');
       if (btn) btn.classList.add("picked");
-      setTimeout(function () { pick(w); }, 280);
+      pending = true;
+      setTimeout(function () { pending = false; pick(w); }, 280);
     }
 
     function start() {
-      words = STARTS[sel.value].slice(); added = 0; finished = false;
+      words = STARTS[sel.value].slice(); added = 0; finished = false; pending = false;
       note.innerHTML = "Keep picking words until the sentence ends to complete this demo. Then try &ldquo;The capital of Texas is&rdquo; at temperature 2.0 a few times.";
       render();
     }
