@@ -73,7 +73,7 @@ In-House round also requires, on the site: a references/sources list and a **Pla
 
 - **Copy and performance (2026-12-10, team feedback):** site text stays on the topic itself. No promotional lines ("free, no login, about an hour") and no lines about the team or the competition in page content (the References page is the exception, since TSA requires it). No small decorative icon boxes on cards. For smooth animation: no backdrop-filter on cards (only header, drawer, toasts), static grain, looping animations pause off screen, and the hero canvas pre-draws its static dots.
 
-- **Documentation tab (2026-12-10, team request):** references.html and plan.html merged into documentation.html, linked in the top nav as "Documentation" (Home, Learn, About, Documentation). Order: Plan for completion, Sources, Tools, Permissions, Forms. Webmaster has no separate documentation portfolio; the documentation lives on the site.
+- **Documentation tab (2026-12-10, team request):** references.html and plan.html merged into documentation.html, linked in the top nav as "Documentation" (Home, Learn, About, Documentation). Order: Plan for completion, Sources, Tools, Permissions, Forms. Webmaster has no separate documentation portfolio; the documentation lives on the site. For In-House the two TSA form PDFs were removed (team decision, In-House sheet says not needed; drafts deleted from assets/docs). **Add the team's filled Copyright Checklist and AI Reflection PDFs back to documentation.html before regionals.**
 
 ## Recommended, pending team confirmation
 - **Original proposed folder structure** (try-it.html was dropped: demos live inside the modules; about.html was added).
@@ -97,7 +97,7 @@ In-House round also requires, on the site: a references/sources list and a **Pla
 - [ ] Team size and each member's coding experience.
 - [ ] Team sketches, site map, wireframes, and style guide (colors, fonts).
 - [x] Analyze exglabs.com visually (done 2026-12-09: off-white + ink + one accent, grotesk headlines, dot-matrix/particle graphics, crosshair-corner cards, mono labels, fast 150-200ms eases).
-- [ ] Replace draft Copyright Checklist and AI Reflection PDFs with final team versions.
+- [ ] Before regionals: add the filled Copyright Checklist and AI Reflection PDFs to documentation.html (removed for In-House).
 - [ ] Team to review all lesson text and the Plan for Completion timeline.
 
 ## Documentation

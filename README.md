@@ -13,6 +13,6 @@ Plain HTML, CSS, and JavaScript. No build step, no frameworks, no libraries.
 - `css/styles.css` all styles
 - `js/main.js` shared code: XP, levels, badges, quiz engine, menus
 - `js/home.js`, `js/learn.js`, `js/tools.js`, `js/ethics.js` page demos
-- `assets/docs/` competition PDFs
+- `assets/docs/` competition PDFs (removed for In-House; add the filled forms back before regionals)
 
 To preview locally, open `index.html` in a browser, or run `python3 -m http.server` in this folder.
