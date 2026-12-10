@@ -58,13 +58,13 @@
   ];
 
   var MODULES = {
-    1: { title: "How AI Works", url: "learn.html" },
-    2: { title: "AI Tools and Techniques", url: "tools.html" },
-    3: { title: "Using AI Ethically", url: "use-ai-well.html" }
+    1: { title: "How AI Works", url: "learn.html#m1-l1" },
+    2: { title: "AI Tools and Techniques", url: "learn.html#m2-l1" },
+    3: { title: "Using AI Ethically", url: "learn.html#m3-l1" }
   };
 
   function blank() {
-    return { xp: 0, done: {}, quizBest: {}, quizCorrect: {}, badges: {}, streak: { last: null, count: 0, best: 0 } };
+    return { xp: 0, done: {}, quizBest: {}, quizCorrect: {}, badges: {}, streak: { last: null, count: 0, best: 0 }, unlockAll: false };
   }
   function load() {
     try {
@@ -90,8 +90,9 @@
     return { index: i, num: i + 1, name: LEVELS[i].name, next: next, pct: Math.max(0, Math.min(1, pct)) };
   }
 
+  // A module's required steps are its lessons and its quiz. Demos are bonus XP.
   function moduleItems(m) {
-    return Object.keys(ACTIVITIES).filter(function (id) { return ACTIVITIES[id].m === m; });
+    return Object.keys(ACTIVITIES).filter(function (id) { return ACTIVITIES[id].m === m && ACTIVITIES[id].kind !== "demo"; });
   }
   function moduleProgress(m) {
     var items = moduleItems(m);
@@ -269,8 +270,7 @@
       '<div class="card level-card" style="position:relative">' + levelCardHTML() + "</div>" +
       '<div><p class="rail-label">Modules</p><div class="module-progress">' + moduleRowsHTML() + "</div></div>" +
       '<div><p class="rail-label">Badges</p><div class="badges">' + badgesHTML() + "</div></div>" +
-      '<div><a class="btn btn-ghost btn-sm" href="index.html#dashboard">Open full dashboard</a> ' +
-      '<button class="btn btn-ghost btn-sm" type="button" data-reset>Reset progress</button></div>';
+      '<div><button class="btn btn-ghost btn-sm" type="button" data-reset>Reset progress</button></div>';
   }
 
   function renderDashboard() {
@@ -283,7 +283,7 @@
     $all("[data-module-progress]").forEach(function (el) {
       var m = +el.getAttribute("data-module-progress");
       var p = moduleProgress(m);
-      el.innerHTML = segments(m) + '<div class="row"><span>' + p.done + " of " + p.total + " activities</span><span>" + (p.complete ? "Complete ✓" : Math.round(p.pct * 100) + "%") + "</span></div>";
+      el.innerHTML = segments(m) + '<div class="row"><span>' + (p.done ? p.done + " of " + p.total + " done" : p.total + " steps") + "</span><span>" + (p.complete ? "Complete \u2713" : "") + "</span></div>";
     });
   }
 
@@ -322,6 +322,7 @@
     renderDrawer();
     renderDashboard();
     renderCompleteButtons();
+    document.dispatchEvent(new CustomEvent("gb:change"));
   }
 
   /* ---------- 3. Drawer, lesson buttons, rail ---------- */
@@ -347,7 +348,6 @@
     }
     var c = t.closest("[data-complete]");
     if (c) award(c.getAttribute("data-complete"));
-    if (t.closest('.drawer a[href^="index.html#"]')) openDrawer(false);
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { openDrawer(false); closeMenu(); }
@@ -382,24 +382,30 @@
       return '<div class="quiz-head"><h3>Knowledge check: Module ' + m + '</h3><span class="mono">' +
         (i < questions.length ? "Question " + (i + 1) + " of " + questions.length : "Results") + " · Pass at 80%</span></div>";
     }
+    var lastPct = 0;
     function renderQ() {
       answered = false;
       var Q = questions[i];
-      root.innerHTML = header() + '<div class="quiz-body"><p class="quiz-q" id="qq-' + m + '">' + Q.q + '</p><div class="quiz-opts" role="group" aria-labelledby="qq-' + m + '">' +
+      root.innerHTML = header() + '<div class="quiz-body q-enter"><p class="quiz-q" id="qq-' + m + '">' + Q.q + '</p><div class="quiz-opts" role="group" aria-labelledby="qq-' + m + '">' +
         Q.options.map(function (o, k) { return '<button type="button" class="quiz-opt" data-k="' + k + '"><span class="letter">' + "ABCD"[k] + "</span><span>" + o + "</span></button>"; }).join("") +
         '</div><div class="quiz-live" aria-live="polite"></div></div>' +
-        '<div class="quiz-foot"><div class="progress-bar" style="flex:1;max-width:240px"><span style="width:' + (i / questions.length * 100) + '%"></span></div>' +
+        '<div class="quiz-foot"><div class="progress-bar" style="flex:1;max-width:240px"><span style="width:' + lastPct + '%"></span></div>' +
         '<button type="button" class="btn btn-sm" data-next disabled>' + (i === questions.length - 1 ? "See results" : "Next question") + "</button></div>";
+      // Start the bar at its old width, then let CSS animate it to the new one.
+      var bar = $(".quiz-foot .progress-bar span", root), target = i / questions.length * 100;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = target + "%"; }); });
+      lastPct = target;
     }
     function renderResult() {
       var pct = score / questions.length;
       var pass = pct >= 0.8;
       var prev = state.quizBest[m];
       if (prev === undefined || pct > prev) { state.quizBest[m] = pct; save(); }
-      root.innerHTML = header() + '<div class="quiz-body"><div class="quiz-result"><div class="score">' + score + "/" + questions.length + "</div>" +
+      lastPct = 0;
+      root.innerHTML = header() + '<div class="quiz-body q-enter"><div class="quiz-result"><div class="score">' + score + "/" + questions.length + "</div>" +
         "<p>" + (pass ? "Passed. Nice work: you can explain this module to a friend now." : "Not quite 80% yet. Review the lessons above, then try again. Only your best score is kept.") + "</p>" +
         '<div class="btn-row"><button type="button" class="btn" data-retry>Try again</button>' +
-        (m < 3 ? '<a class="btn btn-ghost" href="' + MODULES[m + 1].url + '">Next module: ' + MODULES[m + 1].title + "</a>" : '<a class="btn btn-ghost" href="index.html#dashboard">See your dashboard</a>') +
+        (pass ? (m < 3 ? '<a class="btn btn-accent" href="' + MODULES[m + 1].url + '">Start Module ' + (m + 1) + "</a>" : '<button class="btn btn-accent" type="button" data-open-progress>See your badges</button>') : "") +
         "</div></div></div>";
       if (pass) award(id, "Passed Module " + m + " knowledge check");
       else { checkBadges(false); save(); renderAll(); }
@@ -427,10 +433,11 @@
         i++;
         if (i < questions.length) renderQ(); else renderResult();
         var top = root.getBoundingClientRect().top;
-        if (top < 70) root.scrollIntoView({ block: "start" });
+        if (top < 70) root.scrollIntoView({ block: "start", behavior: "smooth" });
         return;
       }
       if (e.target.closest("[data-retry]")) { i = 0; score = 0; renderQ(); }
+      if (e.target.closest("[data-open-progress]")) openDrawer(true);
     });
     renderQ();
   }
@@ -546,6 +553,10 @@
     isDone: function (id) { return !!state.done[id]; },
     quiz: quiz,
     toast: toast,
-    reset: reset
+    reset: reset,
+    moduleProgress: moduleProgress,
+    getUnlockAll: function () { return !!state.unlockAll; },
+    setUnlockAll: function (v) { state.unlockAll = !!v; save(); renderAll(); },
+    openDrawer: openDrawer
   };
 })();

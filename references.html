@@ -21,21 +21,16 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="learn.html">How AI Works</a>
-      <a href="tools.html">AI Tools</a>
-      <a href="use-ai-well.html">Ethics</a>
+      <a href="learn.html">Learn</a>
       <a href="about.html">About</a>
-      <a href="references.html" aria-current="page">References</a>
-      <a href="plan.html">Plan</a>
     </nav>
-    <button class="xp-chip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="progress-drawer"><span class="xp-dot"></span><span class="xp-text">LVL 1 &middot; 0 XP</span></button>
+
   </header>
 
   <main id="main">
     <section class="page-hero">
       <canvas class="dots-bg" aria-hidden="true"></canvas>
       <div class="container">
-        <span class="eyebrow">Reference page</span>
         <h1>References</h1>
         <p class="lede">Every source, tool, and permission behind Glassbox, plus our competition documents. This page includes all four required items: sources, copyright permissions, the Student Copyright Checklist, and our Resources and AI Reflection.</p>
         <div class="module-meta">
@@ -52,7 +47,6 @@
       <!-- 1. Sources -->
       <section class="section" id="sources" aria-labelledby="src-title">
         <div class="section-head">
-          <span class="eyebrow">Item 1</span>
           <h2 id="src-title">Sources used</h2>
           <p>Credible sources for every fact on the site, in APA style, with where each one is used.</p>
         </div>
@@ -97,7 +91,6 @@
       <!-- Frameworks and tools -->
       <section class="section" id="tech" aria-labelledby="tech-title">
         <div class="section-head">
-          <span class="eyebrow">Frameworks, libraries, and tools</span>
           <h2 id="tech-title">What we used to build Glassbox</h2>
           <p>Glassbox uses no website builder, content management system, JavaScript framework, or third-party JavaScript library.</p>
         </div>
@@ -122,7 +115,6 @@
       <!-- 2. Permissions -->
       <section class="section" id="permissions" aria-labelledby="perm-title">
         <div class="section-head">
-          <span class="eyebrow">Item 2</span>
           <h2 id="perm-title">Copyright and written permissions</h2>
         </div>
         <div class="grid grid-2">
@@ -140,7 +132,6 @@
       <!-- 3 + 4. Documents -->
       <section class="section" id="checklist" aria-labelledby="docs-title">
         <div class="section-head">
-          <span class="eyebrow">Items 3 and 4</span>
           <h2 id="docs-title">Competition documents</h2>
         </div>
         <div class="grid grid-2">
@@ -171,40 +162,31 @@
       <div class="footer-grid">
         <div>
           <a class="logo" href="index.html" aria-label="Glassbox home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 7v13l-12 7-12-7v-13z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5l12 7 12-7M16 16.5v13" fill="none" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="#0b6e79"/></svg><span>Glassbox</span></a>
-          <p style="margin-top:12px;max-width:360px">An interactive portal that opens the &ldquo;black box&rdquo; of AI so high school students can understand it, use it well, and use it honestly.</p>
+          <p style="margin-top:12px;max-width:320px">Open the black box of AI.</p>
         </div>
         <div>
-          <h4>Learn</h4>
+          <h4>Modules</h4>
           <ul>
-            <li><a href="learn.html">Module 1: How AI Works</a></li>
-            <li><a href="tools.html">Module 2: AI Tools and Techniques</a></li>
-            <li><a href="use-ai-well.html">Module 3: Using AI Ethically</a></li>
-            <li><a href="index.html#dashboard">Your progress dashboard</a></li>
+            <li><a href="learn.html#m1-l1">How AI Works</a></li>
+            <li><a href="learn.html#m2-l1">AI Tools and Techniques</a></li>
+            <li><a href="learn.html#m3-l1">Using AI Ethically</a></li>
           </ul>
         </div>
         <div>
           <h4>Project</h4>
           <ul>
             <li><a href="about.html">About Glassbox</a></li>
-            <li><a href="references.html">References and copyright</a></li>
+            <li><a href="references.html">References</a></li>
             <li><a href="plan.html">Plan for Completion</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <p>TSA High School Webmaster entry &middot; <span id="year">2026</span></p>
-        <p>No accounts, no tracking. Your progress stays in your browser.</p>
+        <p>No accounts. No tracking.</p>
       </div>
     </div>
   </footer>
 
-  <div class="drawer-backdrop" data-close-drawer></div>
-  <aside class="drawer" id="progress-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
-    <div class="drawer-head">
-      <h2 id="drawer-title">Your progress</h2>
-      <button class="icon-btn" type="button" data-close-drawer aria-label="Close progress panel">&times;</button>
-    </div>
-    <div class="drawer-body"></div>
-  </aside>
 </body>
 </html>

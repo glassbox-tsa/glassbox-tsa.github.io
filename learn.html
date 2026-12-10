@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Module 1: How AI Works | Glassbox</title>
-  <meta name="description" content="Module 1: how AI, machine learning, and large language models work, with hands-on demos on training data, tokens, hallucinations, and bias.">
+  <title>Learn | Glassbox</title>
+  <meta name="description" content="Three modules, one lesson at a time: how AI works, AI tools and techniques, and using AI ethically.">
   <meta name="theme-color" content="#f7f7f4">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,56 +12,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
+  <script src="js/course.js" defer></script>
   <script src="js/learn.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/ethics.js" defer></script>
 </head>
-<body>
+<body class="has-xp">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="Glassbox home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 7v13l-12 7-12-7v-13z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5l12 7 12-7M16 16.5v13" fill="none" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="#0b6e79"/></svg><span>Glassbox</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="learn.html" aria-current="page">How AI Works</a>
-      <a href="tools.html">AI Tools</a>
-      <a href="use-ai-well.html">Ethics</a>
+      <a href="learn.html" aria-current="page">Learn</a>
       <a href="about.html">About</a>
-      <a href="references.html">References</a>
-      <a href="plan.html">Plan</a>
     </nav>
     <button class="xp-chip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="progress-drawer"><span class="xp-dot"></span><span class="xp-text">LVL 1 &middot; 0 XP</span></button>
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <canvas class="dots-bg" aria-hidden="true"></canvas>
-      <div class="container">
-        <span class="eyebrow">Module 01 &middot; Foundations</span>
-        <h1>How AI Works</h1>
-        <p class="lede">AI is not magic and it is not a mind. It is math that finds patterns in huge amounts of data. In five short lessons you will see what that really means, and why it explains both what AI is great at and where it fails.</p>
-        <div class="module-meta">
-          <span class="tag">5 lessons</span><span class="tag">2 demos</span><span class="tag">1 knowledge check</span><span class="tag">About 20 minutes</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="container section" style="padding-top:56px">
-      <div class="lesson-layout">
-        <aside class="lesson-rail" aria-label="Lessons in this module">
-          <p class="rail-label">In this module</p>
-          <ol>
-            <li><a href="#l1"><span class="rail-check" data-rail-check="m1-l1"></span>What AI is (and isn&rsquo;t)</a></li>
-            <li><a href="#l2"><span class="rail-check" data-rail-check="m1-l2"></span>How machines learn</a></li>
-            <li><a href="#l3"><span class="rail-check" data-rail-check="m1-l3"></span>Tokens and prediction</a></li>
-            <li><a href="#l4"><span class="rail-check" data-rail-check="m1-l4"></span>Hallucinations</a></li>
-            <li><a href="#l5"><span class="rail-check" data-rail-check="m1-l5"></span>Bias in, bias out</a></li>
-            <li><a href="#check"><span class="rail-check" data-rail-check="m1-quiz"></span>Knowledge check</a></li>
-          </ol>
-        </aside>
-
-        <div>
-          <!-- Lesson 1 -->
-          <article class="lesson" id="l1">
-            <span class="lesson-num">Lesson 1.1</span>
+    <div class="course" id="course">
+      <aside class="course-nav" id="course-nav" aria-label="Course lessons">
+        <button class="course-nav-toggle" type="button" aria-expanded="false" aria-controls="course-list"><span class="cnt-label">Lessons</span><span class="cnt-pos" id="cnt-pos"></span></button>
+        <div class="course-list" id="course-list"></div>
+      </aside>
+      <div class="course-main">
+        <div class="course-top" id="course-top" aria-live="polite"></div>
+        <div class="course-stage" id="course-stage">
+        <div class="module-group" data-module="1" data-title="How AI Works" data-blurb="AI is not magic and it is not a mind. It is math that finds patterns in data.">
+          <section class="step" data-step="m1-l1" data-title="What AI is (and isn&rsquo;t)" tabindex="-1">
             <h2>What AI is (and isn&rsquo;t)</h2>
             <p><strong>Artificial intelligence (AI)</strong> is a broad name for computer systems that do tasks we usually connect with human thinking, like recognizing speech, translating languages, or writing text. Most AI you use today comes from one approach: <strong>machine learning</strong>.</p>
             <p>In regular programming, a person writes every rule: &ldquo;if the email contains this word, mark it as spam.&rdquo; In machine learning, people give the computer thousands of examples (emails labeled &ldquo;spam&rdquo; or &ldquo;not spam&rdquo;) and the computer works out its own rules from patterns in the examples.</p>
@@ -75,15 +54,8 @@
               <span class="callout-title">Glassbox idea</span>
               <p>AI does not &ldquo;know&rdquo; or &ldquo;understand&rdquo; things the way you do. It is very good at predicting what usually comes next, based on patterns it has seen. Keep that one sentence in mind for the rest of the site.</p>
             </div>
-            <div class="complete-row">
-              <button class="btn" type="button" data-complete="m1-l1">Mark lesson complete</button>
-              <p class="hint">Sources: IBM; Google Machine Learning Crash Course (see References).</p>
-            </div>
-          </article>
-
-          <!-- Lesson 2 + Train-a-model demo -->
-          <article class="lesson" id="l2">
-            <span class="lesson-num">Lesson 1.2</span>
+          </section>
+          <section class="step" data-step="m1-l2" data-title="How machines learn" tabindex="-1">
             <h2>How machines learn</h2>
             <p>Machine learning happens in two stages:</p>
             <ol>
@@ -118,16 +90,8 @@
                 </div>
               </div>
             </div>
-
-            <div class="complete-row">
-              <button class="btn" type="button" data-complete="m1-l2">Mark lesson complete</button>
-              <p class="hint">Source: Google Machine Learning Crash Course.</p>
-            </div>
-          </article>
-
-          <!-- Lesson 3 + Next-word demo -->
-          <article class="lesson" id="l3">
-            <span class="lesson-num">Lesson 1.3</span>
+          </section>
+          <section class="step" data-step="m1-l3" data-title="Tokens and prediction" tabindex="-1">
             <h2>Tokens and prediction: how chatbots write</h2>
             <p>Chatbots like ChatGPT, Gemini, Claude, and Copilot run on <strong>large language models (LLMs)</strong>. An LLM was trained on an enormous amount of text to do one job: <strong>predict the next token</strong>.</p>
             <p>A <strong>token</strong> is a chunk of text: a whole word, part of a word, or punctuation. In English, one token is about four characters on average. The model reads your prompt as tokens, gives every possible next token a probability, picks one, adds it to the text, and repeats. A long answer is just this loop running hundreds of times.</p>
@@ -159,16 +123,8 @@
               </div>
               <div class="demo-foot"><p id="tok-note">Keep picking words until the sentence ends to complete this demo. Then try &ldquo;The capital of Texas is&rdquo; at temperature 2.0 a few times.</p></div>
             </div>
-
-            <div class="complete-row">
-              <button class="btn" type="button" data-complete="m1-l3">Mark lesson complete</button>
-              <p class="hint">Sources: OpenAI Help Center (tokens); Vaswani et al., 2017.</p>
-            </div>
-          </article>
-
-          <!-- Lesson 4 -->
-          <article class="lesson" id="l4">
-            <span class="lesson-num">Lesson 1.4</span>
+          </section>
+          <section class="step" data-step="m1-l4" data-title="Hallucinations" tabindex="-1">
             <h2>Hallucinations: when AI makes things up</h2>
             <p>Because an LLM picks <em>likely</em> words, not <em>true</em> ones, it sometimes produces confident, fluent answers that are wrong. Researchers call this a <strong>hallucination</strong>. Common examples: fake quotes, wrong dates, made-up statistics, and citations to books or articles that do not exist.</p>
             <p>This is not a rare glitch. It comes straight from how the model works. A fake citation <em>looks</em> exactly like the real citations in the training data, so to the model it is a very likely sequence of tokens.</p>
@@ -183,16 +139,8 @@
               <li>Be extra careful with specific details: names, dates, statistics, and references are where hallucinations hide.</li>
               <li>Asking the AI &ldquo;Are you sure?&rdquo; is not verification. It can confidently double down.</li>
             </ul>
-            <p>You will practice catching hallucinations in <a href="tools.html#l4">Module 2&rsquo;s fact-check demo</a>.</p>
-            <div class="complete-row">
-              <button class="btn" type="button" data-complete="m1-l4">Mark lesson complete</button>
-              <p class="hint">Sources: Ji et al., 2023; The New York Times, 2023.</p>
-            </div>
-          </article>
-
-          <!-- Lesson 5 -->
-          <article class="lesson" id="l5">
-            <span class="lesson-num">Lesson 1.5</span>
+          </section>
+          <section class="step" data-step="m1-l5" data-title="Bias in, bias out" tabindex="-1">
             <h2>Bias in, bias out</h2>
             <p>AI learns from data made by people, so it can learn people&rsquo;s blind spots and unfairness too. You saw this in the training demo: when one group was missing from the data, the model ignored it.</p>
             <p>Real systems show the same thing. The 2018 <strong>Gender Shades</strong> study tested commercial face-analysis tools. They misclassified the gender of lighter-skinned men less than 1% of the time, but made errors on darker-skinned women up to about 35% of the time. The training data had far fewer photos of darker-skinned women.</p>
@@ -202,20 +150,291 @@
               <div class="term"><dt>Stereotype bias</dt><dd>The model repeats stereotypes found in its data, for example in generated images of &ldquo;a scientist.&rdquo;</dd></div>
               <div class="term"><dt>Automation bias</dt><dd>People trust a computer&rsquo;s answer too much just because a computer gave it.</dd></div>
             </dl>
-            <div class="complete-row">
-              <button class="btn" type="button" data-complete="m1-l5">Mark lesson complete</button>
-              <p class="hint">Sources: Buolamwini &amp; Gebru, 2018; Liang et al., 2023; NIST AI RMF.</p>
-            </div>
-          </article>
-
-          <!-- Knowledge check -->
-          <section class="lesson" id="check" aria-labelledby="check-title">
-            <span class="lesson-num">Knowledge check</span>
+          </section>
+          <section class="step" data-step="m1-quiz" data-title="Knowledge check" tabindex="-1">
             <h2 id="check-title">Prove you can see inside the box</h2>
-            <p>Five questions. Score 80% or higher to complete Module 1. Each correct answer earns 10 XP the first time.</p>
+            <p>Score 80% to finish the module and unlock the next one.</p>
             <div class="quiz" id="quiz-m1"><div class="quiz-body"><p>Loading the quiz&hellip; (JavaScript is needed for the quiz.)</p></div></div>
           </section>
         </div>
+        <div class="module-group" data-module="2" data-title="AI Tools and Techniques" data-blurb="Use AI well: pick the right tool, prompt clearly, and check every answer.">
+          <section class="step" data-step="m2-l1" data-title="Types of AI tools" tabindex="-1">
+            <h2>Types of AI tools</h2>
+            <p>&ldquo;AI&rdquo; is not one app. Different tools are built for different jobs, and each has its own strengths and risks. Before you use one, know which kind it is.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Type</th><th scope="col">Examples</th><th scope="col">Good for</th><th scope="col">Watch out for</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Chat assistants</strong></td><td>ChatGPT, Gemini, Claude, Microsoft Copilot</td><td>Explaining ideas, brainstorming, feedback on drafts</td><td>Hallucinations, outdated info, age limits in the terms</td></tr>
+                  <tr><td><strong>AI search and research</strong></td><td>Search engines with AI summaries, research assistants that cite sources</td><td>Finding starting points with links you can check</td><td>Summaries can misread or misquote the sources they link</td></tr>
+                  <tr><td><strong>Writing helpers</strong></td><td>Grammar and style checkers built into word processors</td><td>Catching typos, clarity suggestions</td><td>Can flatten your voice; some features may count as AI help under class rules</td></tr>
+                  <tr><td><strong>Study tools</strong></td><td>AI flashcard and practice-quiz generators</td><td>Turning your own notes into practice questions</td><td>Questions can contain errors; always check against your notes</td></tr>
+                  <tr><td><strong>Image and media generators</strong></td><td>Text-to-image and text-to-video tools</td><td>Concept sketches, visual brainstorming</td><td>Stereotypes, copyright questions, deepfakes</td></tr>
+                  <tr><td><strong>Coding assistants</strong></td><td>Code autocomplete and chat in code editors</td><td>Explaining errors, suggesting fixes</td><td>Code that runs but is wrong or insecure; skipping the learning</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout warn">
+              <span class="callout-title">Check the age rules</span>
+              <p>Many AI tools set minimum ages in their terms. For example, OpenAI requires ChatGPT users to be at least 13 and to have a parent&rsquo;s or guardian&rsquo;s permission if under 18, and Anthropic&rsquo;s consumer Claude app requires users to be 18 or older. Terms change, so read them, and prefer tools your school has approved.</p>
+            </div>
+          </section>
+          <section class="step" data-step="m2-l2" data-title="Prompting that works" tabindex="-1">
+            <h2>Prompting that works</h2>
+            <p>A <strong>prompt</strong> is what you type to the AI. Since the model predicts a likely response to <em>your exact words</em>, vague prompts get generic answers. Strong prompts give the model the pieces it needs. Remember five parts:</p>
+            <dl class="key-terms">
+              <div class="term"><dt>1 &middot; Task</dt><dd>What exactly you want: &ldquo;Quiz me,&rdquo; &ldquo;Explain,&rdquo; &ldquo;Give feedback on.&rdquo;</dd></div>
+              <div class="term"><dt>2 &middot; Context</dt><dd>Your class, level, and topic: &ldquo;I&rsquo;m in 10th grade biology.&rdquo;</dd></div>
+              <div class="term"><dt>3 &middot; Role</dt><dd>Who the AI should act as: &ldquo;Act as a patient tutor.&rdquo;</dd></div>
+              <div class="term"><dt>4 &middot; Format</dt><dd>How the answer should look: &ldquo;Five questions, one at a time.&rdquo;</dd></div>
+              <div class="term"><dt>5 &middot; Limits</dt><dd>Boundaries: &ldquo;Don&rsquo;t give me the answers until I try.&rdquo;</dd></div>
+            </dl>
+
+            <div class="demo" id="demo-prompt">
+              <div class="demo-head"><span class="demo-title">Demo &middot; Prompt builder</span><span class="tag amber" data-demo-status="m2-d-prompt">+30 XP</span></div>
+              <div class="demo-body">
+                <p class="goal"><strong>Concept:</strong> each part of a prompt gives the model more to work with. Turn parts on and choose options, and watch the prompt and its strength change. Reach &ldquo;Strong&rdquo; to complete the demo.</p>
+                <div class="pb-wrap">
+                  <div id="pb-parts"></div>
+                  <div>
+                    <p class="rail-label">Your prompt</p>
+                    <div class="prompt-out" id="pb-out" aria-live="polite"></div>
+                    <div class="meter-label"><span>Prompt strength</span><span id="pb-label">Weak</span></div>
+                    <div class="progress-bar"><span id="pb-meter"></span></div>
+                    <ul class="feedback-list" id="pb-feedback"></ul>
+                    <div class="btn-row" style="margin-top:14px"><button class="btn btn-ghost btn-sm" type="button" id="pb-copy">Copy prompt</button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3>Then iterate</h3>
+            <p>Your first prompt is a first draft. Read the answer, then follow up: &ldquo;Simpler, please,&rdquo; &ldquo;Give me an example from sports,&rdquo; &ldquo;That&rsquo;s wrong, the reaction needs oxygen, try again,&rdquo; or &ldquo;Ask me a harder question.&rdquo; Each turn adds context and the answers get better.</p>
+          </section>
+          <section class="step" data-step="m2-l3" data-title="AI by school task" tabindex="-1">
+            <h2>AI by school task</h2>
+            <p>The right way to use AI depends on the task. Pick a task to see good uses, misuses, limits, and privacy notes. Always follow your teacher&rsquo;s rules first: they decide what is allowed in their class.</p>
+            <div class="tabs" role="tablist" aria-label="School tasks">
+              <button class="tab-btn" role="tab" id="t-study" aria-controls="p-study" aria-selected="true">Studying for a test</button>
+              <button class="tab-btn" role="tab" id="t-write" aria-controls="p-write" aria-selected="false" tabindex="-1">Writing an essay</button>
+              <button class="tab-btn" role="tab" id="t-research" aria-controls="p-research" aria-selected="false" tabindex="-1">Research</button>
+              <button class="tab-btn" role="tab" id="t-brain" aria-controls="p-brain" aria-selected="false" tabindex="-1">Brainstorming</button>
+              <button class="tab-btn" role="tab" id="t-math" aria-controls="p-math" aria-selected="false" tabindex="-1">Math and science</button>
+              <button class="tab-btn" role="tab" id="t-code" aria-controls="p-code" aria-selected="false" tabindex="-1">Coding</button>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="p-study" aria-labelledby="t-study">
+              <div class="use-grid">
+                <div class="use-box good"><h4>Good use</h4><ul><li>Paste your own notes and ask for practice questions.</li><li>Ask it to quiz you one question at a time and explain mistakes.</li><li>Ask for a simpler explanation of a concept you missed in class.</li></ul></div>
+                <div class="use-box bad"><h4>Misuse</h4><ul><li>Having it summarize the reading so you skip it.</li><li>Using it during a test or quiz.</li></ul></div>
+                <div class="use-box limit"><h4>Limits</h4><ul><li>Practice questions and answer keys can be wrong. Check them against your textbook.</li><li>It does not know what your teacher emphasized.</li></ul></div>
+                <div class="use-box privacy"><h4>Privacy</h4><ul><li>Remove your name and school from notes before pasting.</li><li>Don&rsquo;t upload graded tests or other students&rsquo; work.</li></ul></div>
+              </div>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="p-write" aria-labelledby="t-write" hidden>
+              <div class="use-grid">
+                <div class="use-box good"><h4>Good use (if allowed)</h4><ul><li>Ask for feedback on your thesis: &ldquo;What&rsquo;s the weakest part of this argument?&rdquo;</li><li>Ask where your draft is unclear, then fix it yourself.</li><li>Grammar and spelling checks on your own writing.</li></ul></div>
+                <div class="use-box bad"><h4>Misuse</h4><ul><li>Submitting AI-written paragraphs as your own.</li><li>&ldquo;Rewriting&rdquo; AI text so it looks like yours.</li><li>Using AI on a personal essay or reflection that is meant to be your own voice.</li></ul></div>
+                <div class="use-box limit"><h4>Limits</h4><ul><li>AI writing tends to be generic and may include invented quotes or sources.</li><li>AI detectors are unreliable, but teachers notice when writing doesn&rsquo;t sound like you.</li></ul></div>
+                <div class="use-box privacy"><h4>Privacy</h4><ul><li>Personal essays can contain private details. Think before pasting them anywhere.</li></ul></div>
+              </div>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="p-research" aria-labelledby="t-research" hidden>
+              <div class="use-grid">
+                <div class="use-box good"><h4>Good use</h4><ul><li>Ask for keywords and search terms for your topic.</li><li>Use AI tools that link sources, then open and read those sources yourself.</li><li>Ask it to explain a hard paragraph from a source you found.</li></ul></div>
+                <div class="use-box bad"><h4>Misuse</h4><ul><li>Citing the chatbot as if it were a source of facts.</li><li>Listing sources the AI gave you without opening them.</li></ul></div>
+                <div class="use-box limit"><h4>Limits</h4><ul><li>Chatbots can invent articles, authors, and page numbers.</li><li>Knowledge can be months or years out of date.</li></ul></div>
+                <div class="use-box privacy"><h4>Privacy</h4><ul><li>Research topics are usually low risk. Avoid sharing personal health or family details in your questions.</li></ul></div>
+              </div>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="p-brain" aria-labelledby="t-brain" hidden>
+              <div class="use-grid">
+                <div class="use-box good"><h4>Good use</h4><ul><li>Generate 10 project ideas, then choose and develop one yourself.</li><li>Ask &ldquo;What would someone who disagrees with me say?&rdquo;</li><li>Break a big project into steps and a schedule.</li></ul></div>
+                <div class="use-box bad"><h4>Misuse</h4><ul><li>Taking the first idea and letting AI do the rest.</li><li>Presenting AI&rsquo;s ideas as your original thinking without saying so.</li></ul></div>
+                <div class="use-box limit"><h4>Limits</h4><ul><li>Ideas tend toward the common and predictable, because that is what &ldquo;likely&rdquo; means.</li></ul></div>
+                <div class="use-box privacy"><h4>Privacy</h4><ul><li>Group project? Don&rsquo;t paste teammates&rsquo; names or messages without asking them.</li></ul></div>
+              </div>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="p-math" aria-labelledby="t-math" hidden>
+              <div class="use-grid">
+                <div class="use-box good"><h4>Good use</h4><ul><li>Ask for a hint or the next step only, not the full solution.</li><li>Ask it to check your reasoning: &ldquo;Where did I go wrong?&rdquo;</li><li>Ask for a similar practice problem.</li></ul></div>
+                <div class="use-box bad"><h4>Misuse</h4><ul><li>Copying worked solutions for homework that is meant to build skill.</li><li>Photo-solving graded problem sets.</li></ul></div>
+                <div class="use-box limit"><h4>Limits</h4><ul><li>LLMs can make arithmetic and unit mistakes while sounding sure. Re-check with a calculator.</li></ul></div>
+                <div class="use-box privacy"><h4>Privacy</h4><ul><li>Crop photos so they show only the problem, not your name or other papers.</li></ul></div>
+              </div>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="p-code" aria-labelledby="t-code" hidden>
+              <div class="use-grid">
+                <div class="use-box good"><h4>Good use</h4><ul><li>Ask what an error message means.</li><li>Ask it to explain code line by line.</li><li>Compare its suggestion with your own approach.</li></ul></div>
+                <div class="use-box bad"><h4>Misuse</h4><ul><li>Submitting generated code you can&rsquo;t explain.</li><li>Using it on assignments where the teacher said no AI.</li></ul></div>
+                <div class="use-box limit"><h4>Limits</h4><ul><li>Code may run but be wrong, slow, or insecure. Test it.</li><li>It may use outdated functions or libraries.</li></ul></div>
+                <div class="use-box privacy"><h4>Privacy</h4><ul><li>Never paste passwords, API keys, or personal data that appear in your code.</li></ul></div>
+              </div>
+            </div>
+          </section>
+          <section class="step" data-step="m2-l4" data-title="Verify everything" tabindex="-1">
+            <h2>Verify everything</h2>
+            <p>Since AI can hallucinate (Lesson 1.4), checking its output is not optional. Fact-checkers use a method called <strong>lateral reading</strong>: instead of staying on one page and judging how it looks, they open new tabs and see what other trusted sources say. A simple version is <strong>SIFT</strong>:</p>
+            <dl class="key-terms">
+              <div class="term"><dt>S &middot; Stop</dt><dd>Pause before you trust or share. Do you know where this came from?</dd></div>
+              <div class="term"><dt>I &middot; Investigate</dt><dd>Who made the claim? An AI&rsquo;s claim has no author, so it needs outside support.</dd></div>
+              <div class="term"><dt>F &middot; Find better coverage</dt><dd>Look for the same fact in trusted sources: textbooks, encyclopedias, government or university sites.</dd></div>
+              <div class="term"><dt>T &middot; Trace</dt><dd>Follow quotes, studies, and statistics back to the original. If you can&rsquo;t find it, don&rsquo;t use it.</dd></div>
+            </dl>
+
+            <div class="demo" id="demo-fact">
+              <div class="demo-head"><span class="demo-title">Demo &middot; Fact-check the AI</span><span class="tag amber" data-demo-status="m2-d-fact">+30 XP</span></div>
+              <div class="demo-body">
+                <p class="goal"><strong>Concept:</strong> AI answers mix true and false claims in the same confident voice. A student asked a chatbot about the Great Wall of China. Click every sentence you think is <strong>false or unverifiable</strong>, then check your answers.</p>
+                <div class="ai-answer" id="fact-answer"><span class="who">AI chatbot response</span></div>
+                <div class="btn-row" style="margin-top:16px">
+                  <button class="btn btn-accent btn-sm" type="button" id="fact-check">Check my answers</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="fact-reset">Try again</button>
+                </div>
+                <div class="claim-notes" id="fact-notes" aria-live="polite"></div>
+              </div>
+            </div>
+          </section>
+          <section class="step" data-step="m2-quiz" data-title="Knowledge check" tabindex="-1">
+            <h2 id="check-title">Show you can use AI like a pro</h2>
+            <p>Score 80% to finish the module and unlock the next one.</p>
+            <div class="quiz" id="quiz-m2"><div class="quiz-body"><p>Loading the quiz&hellip; (JavaScript is needed for the quiz.)</p></div></div>
+          </section>
+        </div>
+        <div class="module-group" data-module="3" data-title="Using AI Ethically" data-blurb="Know where the line is, cite what you use, and protect your privacy.">
+          <section class="step" data-step="m3-l1" data-title="Academic integrity" tabindex="-1">
+            <h2>Academic integrity: where&rsquo;s the line?</h2>
+            <p><strong>Academic integrity</strong> means the work you turn in honestly shows what <em>you</em> know and can do. AI makes the line feel blurry, but one question clears it up: <strong>&ldquo;Is AI helping me learn, or doing the learning for me?&rdquo;</strong></p>
+            <p>Rules differ between schools, teachers, and even assignments. Many teachers use a simple traffic-light system:</p>
+            <div class="grid grid-3" style="margin:22px 0">
+              <div class="card" style="border-top:3px solid var(--ok)"><span class="tag green">Green</span><h4 style="margin-top:12px">AI allowed</h4><p style="font-size:0.95rem">The teacher said AI is fine for this task. You may still need to disclose it.</p></div>
+              <div class="card" style="border-top:3px solid var(--xp)"><span class="tag amber">Yellow</span><h4 style="margin-top:12px">Ask first</h4><p style="font-size:0.95rem">The rules don&rsquo;t say. Ask your teacher before you use AI. Not knowing is not an excuse.</p></div>
+              <div class="card" style="border-top:3px solid var(--bad)"><span class="tag red">Red</span><h4 style="margin-top:12px">Not allowed</h4><p style="font-size:0.95rem">Tests, work that must be your own, or any time the teacher said no AI.</p></div>
+            </div>
+
+            <div class="demo" id="demo-sort">
+              <div class="demo-head"><span class="demo-title">Demo &middot; Where&rsquo;s the line?</span><span class="tag amber" data-demo-status="m3-d-sort">+30 XP</span></div>
+              <div class="demo-body">
+                <p class="goal"><strong>Concept:</strong> the same tool can be fine or dishonest depending on how and when you use it. For each situation, decide: usually okay, ask your teacher first, or not okay. Assume the teacher has not given AI rules unless the scenario says so.</p>
+                <div class="scenario-card" aria-live="polite">
+                  <span class="count" id="sc-count">Scenario 1 of 8</span>
+                  <p class="sc-text" id="sc-text"></p>
+                </div>
+                <div class="verdicts" role="group" aria-label="Your verdict">
+                  <button class="verdict" type="button" data-v="ok"><span class="v-dot"></span>Usually okay</button>
+                  <button class="verdict" type="button" data-v="ask"><span class="v-dot"></span>Ask first</button>
+                  <button class="verdict" type="button" data-v="no"><span class="v-dot"></span>Not okay</button>
+                </div>
+                <div id="sc-feedback"></div>
+              </div>
+              <div class="demo-foot"><p id="sc-score">Score: 0 of 0</p><button class="btn btn-sm" type="button" id="sc-next" disabled>Next scenario</button></div>
+            </div>
+          </section>
+          <section class="step" data-step="m3-l2" data-title="Citing and disclosing AI" tabindex="-1">
+            <h2>Citing and disclosing AI</h2>
+            <p>If AI shaped your work and your teacher allows it, say so. There are two ways, and you may need both:</p>
+            <ul>
+              <li><strong>Citation:</strong> when you quote or paraphrase AI-generated text in your work, cite it like a source. MLA and APA both publish formats for this.</li>
+              <li><strong>Disclosure statement:</strong> a short note at the end that explains how you used AI, for example: &ldquo;I used ChatGPT to brainstorm topic ideas and to check my grammar. All research and writing are my own.&rdquo;</li>
+            </ul>
+            <p>Remember: an AI is not a credible source of facts. Citing it shows <em>that</em> you used it. It does not make what it said true. Facts still need real sources.</p>
+
+            <div class="demo" id="demo-cite">
+              <div class="demo-head"><span class="demo-title">Demo &middot; AI citation builder</span><span class="tag amber" data-demo-status="m3-d-cite">+30 XP</span></div>
+              <div class="demo-body">
+                <p class="goal"><strong>Concept:</strong> a proper AI citation records the tool, its maker, the version, the date, and what you asked. Fill in the fields to build MLA and APA citations plus a disclosure statement you can adapt.</p>
+                <div class="cite-grid">
+                  <label class="field">AI tool
+                    <select id="c-tool">
+                      <option value="ChatGPT|OpenAI|https://chatgpt.com">ChatGPT (OpenAI)</option>
+                      <option value="Gemini|Google|https://gemini.google.com">Gemini (Google)</option>
+                      <option value="Claude|Anthropic|https://claude.ai">Claude (Anthropic)</option>
+                      <option value="Copilot|Microsoft|https://copilot.microsoft.com">Copilot (Microsoft)</option>
+                    </select>
+                  </label>
+                  <label class="field">Version or model (if shown)
+                    <input type="text" id="c-version" value="" placeholder="for example, GPT-5">
+                  </label>
+                  <label class="field" style="grid-column:1/-1">Your prompt
+                    <input type="text" id="c-prompt" value="Explain the causes of the Dust Bowl in simple terms">
+                  </label>
+                  <label class="field">Date you used it
+                    <input type="date" id="c-date">
+                  </label>
+                  <label class="field">How you used it
+                    <select id="c-use">
+                      <option value="to brainstorm ideas">Brainstorming ideas</option>
+                      <option value="to explain a concept I then researched in other sources">Explaining a concept</option>
+                      <option value="to give feedback on my draft, which I revised myself">Feedback on my draft</option>
+                      <option value="to check my grammar and spelling">Grammar and spelling</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="cite-out" aria-live="polite"><span class="lbl">MLA 9th edition</span><p id="c-mla"></p></div>
+                <div class="cite-out"><span class="lbl">APA 7th edition</span><p id="c-apa"></p></div>
+                <div class="cite-out"><span class="lbl">Disclosure statement</span><p id="c-disc" style="padding-left:0;text-indent:0"></p></div>
+                <div class="btn-row" style="margin-top:14px"><button class="btn btn-accent btn-sm" type="button" id="c-build">Use this citation</button></div>
+              </div>
+              <div class="demo-foot"><p>Formats follow the MLA Style Center and APA Style blog guidance. Always check your teacher&rsquo;s preferred style.</p></div>
+            </div>
+          </section>
+          <section class="step" data-step="m3-l3" data-title="Privacy and your data" tabindex="-1">
+            <h2>Privacy and your data</h2>
+            <p>What you type into an AI tool doesn&rsquo;t just disappear. Depending on the tool and your settings, your chats may be stored, reviewed by people at the company to improve safety, or used to train future models. Many tools let you turn off training on your chats or use a temporary chat. Check the settings.</p>
+            <p>A simple rule: <strong>don&rsquo;t type anything into an AI that you wouldn&rsquo;t be okay seeing on a public poster.</strong> That especially includes other people&rsquo;s information, which isn&rsquo;t yours to share.</p>
+
+            <div class="demo" id="demo-privacy">
+              <div class="demo-head"><span class="demo-title">Demo &middot; Safe to share?</span><span class="tag amber" data-demo-status="m3-d-privacy">+30 XP</span></div>
+              <div class="demo-body">
+                <p class="goal"><strong>Concept:</strong> some information should never go into an AI chat. Check every item you should <strong>not</strong> share, then reveal the answers.</p>
+                <div class="share-list" id="share-list"></div>
+                <div class="btn-row" style="margin-top:16px">
+                  <button class="btn btn-accent btn-sm" type="button" id="share-check">Reveal answers</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="share-reset">Try again</button>
+                </div>
+                <p id="share-result" aria-live="polite" style="margin:14px 0 0"></p>
+              </div>
+            </div>
+          </section>
+          <section class="step" data-step="m3-l4" data-title="Fairness and bias" tabindex="-1">
+            <h2>Fairness and bias: your responsibility</h2>
+            <p>In Lesson 1.5 you learned that AI can absorb bias from its training data. Using AI ethically means watching for that bias instead of passing it along.</p>
+            <ul>
+              <li><strong>Question the defaults.</strong> If you ask an image generator for &ldquo;a doctor&rdquo; or &ldquo;a CEO,&rdquo; notice who it shows. Ask for more variety, or choose not to use a stereotyped result.</li>
+              <li><strong>Look for missing voices.</strong> AI summaries of history or current events can leave out perspectives that were underrepresented online. Seek out sources from the communities being discussed.</li>
+              <li><strong>Don&rsquo;t let AI judge people.</strong> AI-writing detectors falsely flagged most essays by non-native English writers in one study. A detector score alone is not proof that someone cheated.</li>
+              <li><strong>Speak up.</strong> If an AI tool at school produces harmful or unfair output, tell a teacher. Many tools also have a feedback button.</li>
+            </ul>
+            <div class="callout">
+              <span class="callout-title">Big picture</span>
+              <p>The U.S. National Institute of Standards and Technology (NIST) lists &ldquo;fair, with harmful bias managed&rdquo; as one of the traits of trustworthy AI, next to being valid, safe, secure, accountable, transparent, explainable, and privacy-enhanced.</p>
+            </div>
+          </section>
+          <section class="step" data-step="m3-l5" data-title="When not to use AI" tabindex="-1">
+            <h2>When not to use AI</h2>
+            <p>Sometimes the most skillful choice is to leave AI out. Skip it when:</p>
+            <div class="grid grid-2" style="margin:22px 0">
+              <div class="card marks"><h4>The struggle is the point</h4><p style="font-size:0.95rem">Practice problems, first drafts, and reading assignments build skills. Outsourcing them skips the part that makes you better.</p></div>
+              <div class="card marks"><h4>It&rsquo;s supposed to be you</h4><p style="font-size:0.95rem">Personal essays, reflections, and college application essays are about your voice and experiences.</p></div>
+              <div class="card marks"><h4>You can&rsquo;t check the answer</h4><p style="font-size:0.95rem">If you have no way to verify the output, you have no way to catch a hallucination.</p></div>
+              <div class="card marks"><h4>It&rsquo;s serious or personal</h4><p style="font-size:0.95rem">For health, safety, legal, or emotional problems, talk to a trusted adult, school counselor, or professional. AI is not a substitute.</p></div>
+            </div>
+            <h3>Your 4-question check before using AI</h3>
+            <ol>
+              <li>Is AI allowed for this assignment?</li>
+              <li>Will using it help me learn, or skip the learning?</li>
+              <li>Am I keeping private information out of it?</li>
+              <li>Can I verify what it tells me, and will I disclose how I used it?</li>
+            </ol>
+          </section>
+          <section class="step" data-step="m3-quiz" data-title="Knowledge check" tabindex="-1">
+            <h2 id="check-title">Prove you can use AI responsibly</h2>
+            <p>Score 80% to finish the course.</p>
+            <div class="quiz" id="quiz-m3"><div class="quiz-body"><p>Loading the quiz&hellip; (JavaScript is needed for the quiz.)</p></div></div>
+          </section>
+        </div>
+        </div>
+        <nav class="course-pager" id="course-pager" aria-label="Lesson navigation"></nav>
       </div>
     </div>
 
@@ -226,29 +445,28 @@
       <div class="footer-grid">
         <div>
           <a class="logo" href="index.html" aria-label="Glassbox home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 7v13l-12 7-12-7v-13z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5l12 7 12-7M16 16.5v13" fill="none" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="#0b6e79"/></svg><span>Glassbox</span></a>
-          <p style="margin-top:12px;max-width:360px">An interactive portal that opens the &ldquo;black box&rdquo; of AI so high school students can understand it, use it well, and use it honestly.</p>
+          <p style="margin-top:12px;max-width:320px">Open the black box of AI.</p>
         </div>
         <div>
-          <h4>Learn</h4>
+          <h4>Modules</h4>
           <ul>
-            <li><a href="learn.html">Module 1: How AI Works</a></li>
-            <li><a href="tools.html">Module 2: AI Tools and Techniques</a></li>
-            <li><a href="use-ai-well.html">Module 3: Using AI Ethically</a></li>
-            <li><a href="index.html#dashboard">Your progress dashboard</a></li>
+            <li><a href="learn.html#m1-l1">How AI Works</a></li>
+            <li><a href="learn.html#m2-l1">AI Tools and Techniques</a></li>
+            <li><a href="learn.html#m3-l1">Using AI Ethically</a></li>
           </ul>
         </div>
         <div>
           <h4>Project</h4>
           <ul>
             <li><a href="about.html">About Glassbox</a></li>
-            <li><a href="references.html">References and copyright</a></li>
+            <li><a href="references.html">References</a></li>
             <li><a href="plan.html">Plan for Completion</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <p>TSA High School Webmaster entry &middot; <span id="year">2026</span></p>
-        <p>No accounts, no tracking. Your progress stays in your browser.</p>
+        <p>No accounts. No tracking.</p>
       </div>
     </div>
   </footer>

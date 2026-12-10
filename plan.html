@@ -21,21 +21,16 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="learn.html">How AI Works</a>
-      <a href="tools.html">AI Tools</a>
-      <a href="use-ai-well.html">Ethics</a>
+      <a href="learn.html">Learn</a>
       <a href="about.html">About</a>
-      <a href="references.html">References</a>
-      <a href="plan.html" aria-current="page">Plan</a>
     </nav>
-    <button class="xp-chip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="progress-drawer"><span class="xp-dot"></span><span class="xp-text">LVL 1 &middot; 0 XP</span></button>
+
   </header>
 
   <main id="main">
     <section class="page-hero">
       <canvas class="dots-bg" aria-hidden="true"></canvas>
       <div class="container">
-        <span class="eyebrow">Project documentation</span>
         <h1>Plan for Completion</h1>
         <p class="lede">Where Glassbox stands today, what we will do next, and when. Our goal is a fully tested, polished site ready for regionals, then state in Fort Worth, then nationals.</p>
         <div class="module-meta"><span class="tag green">Status: complete baseline live</span><span class="tag">Last updated: December 9, 2026</span></div>
@@ -45,7 +40,6 @@
     <div class="container">
       <section class="section" aria-labelledby="status-title">
         <div class="section-head">
-          <span class="eyebrow">Current status</span>
           <h2 id="status-title">What is done</h2>
         </div>
         <div class="grid grid-3">
@@ -57,7 +51,6 @@
 
       <section class="section" aria-labelledby="next-title">
         <div class="section-head">
-          <span class="eyebrow">Next steps</span>
           <h2 id="next-title">What we will do next, in priority order</h2>
           <p>Ordered by impact on the competition rubric: theme and content first, then design, then function and documentation.</p>
         </div>
@@ -82,7 +75,6 @@
 
       <section class="section" aria-labelledby="time-title">
         <div class="section-head">
-          <span class="eyebrow">Development timeline</span>
           <h2 id="time-title">December 2026 to June 2027</h2>
           <p>We build in short cycles: plan, build, test, and improve. Each phase ends with a working, live version of the site, so the public URL is never broken.</p>
         </div>
@@ -132,7 +124,6 @@
 
       <section class="section" aria-labelledby="team-title">
         <div class="section-head">
-          <span class="eyebrow">How we work</span>
           <h2 id="team-title">Roles and risk plan</h2>
         </div>
         <div class="grid grid-2">
@@ -166,40 +157,31 @@
       <div class="footer-grid">
         <div>
           <a class="logo" href="index.html" aria-label="Glassbox home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l12 7v13l-12 7-12-7v-13z" fill="#dff0f1" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5l12 7 12-7M16 16.5v13" fill="none" stroke="#0d0f10" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="16.5" r="2.6" fill="#0b6e79"/></svg><span>Glassbox</span></a>
-          <p style="margin-top:12px;max-width:360px">An interactive portal that opens the &ldquo;black box&rdquo; of AI so high school students can understand it, use it well, and use it honestly.</p>
+          <p style="margin-top:12px;max-width:320px">Open the black box of AI.</p>
         </div>
         <div>
-          <h4>Learn</h4>
+          <h4>Modules</h4>
           <ul>
-            <li><a href="learn.html">Module 1: How AI Works</a></li>
-            <li><a href="tools.html">Module 2: AI Tools and Techniques</a></li>
-            <li><a href="use-ai-well.html">Module 3: Using AI Ethically</a></li>
-            <li><a href="index.html#dashboard">Your progress dashboard</a></li>
+            <li><a href="learn.html#m1-l1">How AI Works</a></li>
+            <li><a href="learn.html#m2-l1">AI Tools and Techniques</a></li>
+            <li><a href="learn.html#m3-l1">Using AI Ethically</a></li>
           </ul>
         </div>
         <div>
           <h4>Project</h4>
           <ul>
             <li><a href="about.html">About Glassbox</a></li>
-            <li><a href="references.html">References and copyright</a></li>
+            <li><a href="references.html">References</a></li>
             <li><a href="plan.html">Plan for Completion</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <p>TSA High School Webmaster entry &middot; <span id="year">2026</span></p>
-        <p>No accounts, no tracking. Your progress stays in your browser.</p>
+        <p>No accounts. No tracking.</p>
       </div>
     </div>
   </footer>
 
-  <div class="drawer-backdrop" data-close-drawer></div>
-  <aside class="drawer" id="progress-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
-    <div class="drawer-head">
-      <h2 id="drawer-title">Your progress</h2>
-      <button class="icon-btn" type="button" data-close-drawer aria-label="Close progress panel">&times;</button>
-    </div>
-    <div class="drawer-body"></div>
-  </aside>
 </body>
 </html>
