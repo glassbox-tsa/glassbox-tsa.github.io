@@ -1,19 +1,18 @@
 # Glassbox
 
-Glassbox is a TSA High School Webmaster entry: an interactive portal that teaches high school students how AI works.
+An interactive AI learning portal for high school students. TSA High School Webmaster entry, 2026–27.
 
-## Folder structure
+Live site: https://glassbox-tsa.github.io
 
-```
-index.html          Homepage
-references.html     Reference page (sources, permissions, copyright checklist, AI reflection)
-plan.html           Plan for completion (next steps and timeline)
-css/styles.css      Styles
-js/main.js          Scripts
-assets/img/         Images and graphics
-assets/docs/        PDFs for the reference page
-```
+## How it's built
+Plain HTML, CSS, and JavaScript. No build step, no frameworks, no libraries.
 
-More pages (learn, tools, use-ai-well, try-it) will be added once the team's designs are final.
+- `index.html` home, progress dashboard
+- `learn.html`, `tools.html`, `use-ai-well.html` the three modules
+- `about.html`, `documentation.html` (Plan for Completion + references + forms)
+- `css/styles.css` all styles
+- `js/main.js` shared code: XP, levels, badges, quiz engine, menus
+- `js/home.js`, `js/learn.js`, `js/tools.js`, `js/ethics.js` page demos
+- `assets/docs/` competition PDFs (removed for In-House; add the filled forms back before regionals)
 
-Built with plain HTML, CSS, and JavaScript, hosted on GitHub Pages. No site builders.
+To preview locally, open `index.html` in a browser, or run `python3 -m http.server` in this folder.
