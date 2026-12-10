@@ -986,3 +986,6 @@ select, input[type="text"], input[type="date"], textarea { border-radius: 12px; 
 /* Demo color picker: keep labels on one line in narrow columns */
 .class-pick { flex-wrap: wrap; }
 .class-pick button { white-space: nowrap; min-width: max-content; }
+
+/* Documentation page: team ID and location under the intro */
+.doc-team { margin-top: -12px; margin-bottom: 28px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.01em; }

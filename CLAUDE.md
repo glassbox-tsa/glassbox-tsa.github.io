@@ -3,7 +3,7 @@
 Read this file at the start of every session. It is the single source of truth for decisions on this project. Update it whenever the team makes a decision.
 
 ## Project
-- **Who:** Texas high school TSA team (Katy, TX), competing in **Webmaster**, 2026–27 season: regionals → state (Fort Worth) → nationals.
+- **Who:** Texas high school TSA team 198 (Sugar Land, TX), competing in **Webmaster**, 2026–27 season: regionals → state (Fort Worth) → nationals.
 - **What:** *Glassbox*, a minimalist, interactive AI learning portal for high school students (grades 9–12) that demystifies AI by:
   1. explaining how AI works (foundational understanding)
   2. showcasing practical AI tools
